@@ -1,0 +1,1697 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Auto Blogs Agent · נתונים</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f1f1f1;
+  --surface: #ffffff;
+  --surface-2: #f7f7f7;
+  --ink: #303030;
+  --ink-strong: #1a1a1a;
+  --ink-2: #616161;
+  --muted: #8a8a8a;
+  --line: #ebebeb;
+  --grid: #f0f0f0;
+  --border: #e3e3e3;
+  --shadow: 0 1px 0 rgba(26, 26, 26, 0.07), 0 1px 0 rgba(204, 204, 204, 0.5) inset, 0 -1px 0 rgba(0, 0, 0, 0.04) inset;
+  --topbar: #1a1a1a;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --s4: #eda100;
+  --s5: #e87ba4;
+  --good: #29845a;
+  --good-wash: #cdfee1;
+  --bad: #c70a24;
+  --bad-wash: #fee9e8;
+  --press: #e3e3e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --surface-2: #222221;
+    --ink: #e3e3e3;
+    --ink-strong: #f0efec;
+    --ink-2: #b5b5b5;
+    --muted: #898781;
+    --line: #2c2c2a;
+    --grid: #262625;
+    --border: #2c2c2a;
+    --shadow: none;
+    --topbar: #000;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --good: #4fd08c;
+    --good-wash: rgba(79, 208, 140, 0.12);
+    --bad: #f27d73;
+    --bad-wash: rgba(242, 125, 115, 0.12);
+    --press: #333;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+}
+.num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; }
+
+/* top bar */
+.topbar { background: var(--topbar); color: #e3e3e3; height: 56px; display: flex; align-items: center; padding: 0 20px; gap: 12px; }
+.topbar .logo { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #2a78d6, #1baf7a); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; }
+.topbar .app { font-weight: 650; font-size: 14px; color: #fff; }
+.topbar .sub { color: #b5b5b5; font-size: 12px; }
+.topbar .sp { flex: 1; }
+.topbar .upd { color: #b5b5b5; font-size: 12px; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 20px 20px 72px; }
+.head { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 14px; }
+.head h1 { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink-strong); }
+.head p { margin: 2px 0 0; color: var(--ink-2); }
+.head .sp { flex: 1; }
+
+/* filters */
+.filters { position: sticky; top: 0; z-index: 6; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; margin-bottom: 6px; background: var(--page); }
+.seg { display: inline-flex; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); border: 1px solid var(--border); padding: 2px; }
+.seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 550; color: var(--ink-2); }
+.seg button:hover { background: var(--surface-2); }
+.seg button[aria-pressed="true"] { background: var(--press); color: var(--ink-strong); font-weight: 650; }
+.range { color: var(--ink-2); font-size: 12px; }
+.btn { border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; }
+.btn:hover { background: var(--surface-2); }
+
+/* cards */
+.card { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border); padding: 16px; min-width: 0; }
+.card h2 { margin: 0 0 2px; font-size: 13px; font-weight: 650; color: var(--ink-strong); }
+.card .hint { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+.grid { display: grid; gap: 12px; }
+.g-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 12px; }
+.g-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; }
+@media (max-width: 900px) { .g-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 4px 0 10px; }
+.tabs button { border: 0; background: transparent; padding: 10px 16px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button:hover { color: var(--ink-strong); }
+.tabs button[aria-selected="true"] { color: var(--ink-strong); border-bottom-color: var(--ink-strong); }
+section[data-tab][hidden] { display: none; }
+.funnel { display: flex; flex-direction: column; gap: 12px; }
+.funnel .row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 110px; align-items: center; gap: 10px; }
+.funnel .lbl { color: var(--ink-2); }
+.funnel .bar { height: 26px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.funnel .bar span { display: block; height: 100%; border-radius: 6px; background: var(--s1); }
+.funnel .val { text-align: end; font-weight: 650; color: var(--ink-strong); }
+.funnel .val small { color: var(--muted); font-weight: 500; margin-inline-start: 4px; }
+.soon { border: 1px dashed var(--border); background: var(--surface-2); border-radius: 12px; padding: 18px; color: var(--ink-2); line-height: 1.7; }
+.soon ul { margin: 8px 0 0; padding-inline-start: 18px; }
+.sup-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.steps { list-style: none; display: flex; gap: 6px; padding: 0; margin: 0 0 12px; flex-wrap: wrap; }
+.steps li { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-weight: 600; }
+.steps li b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-size: 11px; }
+.steps li.on { color: var(--ink-strong); border-color: var(--ink-strong); } .steps li.on b { background: var(--ink-strong); color: var(--surface); }
+.steps li.done { color: var(--good); } .steps li.done b { background: var(--good); color: #fff; }
+.sup-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); align-items: start; margin-bottom: 12px; }
+@media (max-width: 900px) { .sup-grid { grid-template-columns: minmax(0, 1fr); } }
+.pick input[type=search] { width: 100%; font: inherit; font-size: 14px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.pick-tabs { display: flex; gap: 4px; margin: 10px 0 6px; }
+.pick-tabs button { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 4px 10px; cursor: pointer; color: var(--ink-2); font-size: 12px; }
+.pick-tabs button[aria-pressed="true"] { background: var(--ink-strong); color: var(--surface); border-color: var(--ink-strong); }
+.pick-list { max-height: 520px; overflow-y: auto; margin: 0 -8px; }
+.pick-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 8px; border-radius: 8px; cursor: pointer; }
+.pick-item:hover { background: var(--surface-2); } .pick-item.sel { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--ink-strong); }
+.pick-item .nm { font-weight: 600; color: var(--ink-strong); } .pick-item .meta { text-align: end; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.sum { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.sum h2 { font-size: 17px; margin: 0; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px 14px; margin: 12px 0 2px; }
+.kv .k { color: var(--ink-2); font-size: 12px; } .kv .v { font-weight: 650; color: var(--ink-strong); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+.tile { text-align: start; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; font: inherit; color: inherit; }
+.tile:hover:not([disabled]) { border-color: var(--ink-strong); } .tile[disabled] { opacity: .45; cursor: not-allowed; }
+.tile .ic { font-size: 20px; } .tile .t { font-weight: 700; color: var(--ink-strong); font-size: 14px; } .tile .d { color: var(--ink-2); font-size: 12px; }
+.tile.money .t { color: var(--good); }
+.form { display: flex; flex-direction: column; gap: 12px; }
+.form label { font-weight: 650; color: var(--ink-strong); display: block; margin-bottom: 6px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink-strong); color: var(--surface); border-color: var(--ink-strong); }
+.form input[type=number], .form input[type=text], .form select { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.form input[type=number] { width: 110px; } .form input.wide { width: 100%; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-p { border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; background: var(--ink-strong); color: var(--surface); font: inherit; font-weight: 700; }
+.btn-p.go { background: var(--good); } .btn-p[disabled] { opacity: .45; cursor: not-allowed; }
+.btn-s { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; cursor: pointer; background: var(--surface); color: var(--ink); font: inherit; }
+.confirm-box { border: 2px solid var(--ink-strong); border-radius: 12px; padding: 14px; }
+.confirm-box .big { font-size: 17px; font-weight: 700; color: var(--ink-strong); margin-bottom: 8px; }
+.confirm-box ul { margin: 6px 0 0; padding-inline-start: 18px; color: var(--ink-2); }
+.receipt { border-radius: 12px; padding: 14px; background: var(--good-wash); color: var(--good); }
+.receipt.bad { background: var(--bad-wash); color: var(--bad); }
+.receipt .big { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.linkbox { display: flex; gap: 6px; margin-top: 8px; } .linkbox input { flex: 1; font-size: 12px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); }
+.help summary { cursor: pointer; font-weight: 650; color: var(--ink-strong); }
+.help ul { margin: 10px 0 0; padding-inline-start: 18px; line-height: 1.8; color: var(--ink-2); }
+.g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 12px; }
+.g-2 > .tablecard .scroll { max-height: 340px; }
+@media (max-width: 900px) { .g-hero, .g-2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* hero */
+.mrr-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.mrr-label { font-weight: 650; color: var(--ink-strong); text-decoration: underline dotted var(--muted); text-underline-offset: 4px; }
+.mrr-val { font-size: 34px; font-weight: 700; color: var(--ink-strong); letter-spacing: -0.02em; line-height: 1.1; margin: 6px 0 2px; }
+.mrr-sub { color: var(--ink-2); }
+.now-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 16px; }
+.now-card { margin-bottom: 12px; }
+.now-list .k { color: var(--ink-2); font-size: 12px; }
+.now-list .v { font-size: 20px; font-weight: 700; color: var(--ink-strong); }
+.now-list .s { color: var(--muted); font-size: 12px; }
+
+/* kpi tiles */
+.kpi .k { color: var(--ink-2); font-weight: 550; text-decoration: underline dotted var(--line); text-underline-offset: 4px; }
+.kpi .v { font-size: 22px; font-weight: 700; color: var(--ink-strong); margin: 6px 0 4px; letter-spacing: -0.01em; }
+.delta { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 6px; }
+.delta.good { color: var(--good); background: var(--good-wash); }
+.delta.bad { color: var(--bad); background: var(--bad-wash); }
+.delta.flat { color: var(--ink-2); background: var(--surface-2); }
+.kpi .was { color: var(--muted); font-size: 12px; margin-inline-start: 4px; }
+
+/* charts */
+.chart { position: relative; width: 100%; direction: ltr; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart .axis text { fill: var(--muted); font-size: 11px; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .zero { stroke: var(--line); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; color: var(--ink-2); font-size: 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 5px; vertical-align: -1px; }
+.legend i.ln { height: 2px; width: 14px; border-radius: 1px; vertical-align: 3px; }
+.tip { position: absolute; pointer-events: none; z-index: 5; background: var(--surface); color: var(--ink); border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0,0,0,.12); border-radius: 10px; padding: 8px 10px; font-size: 12px; min-width: 150px; direction: rtl; display: none; }
+.tip .t { color: var(--ink-2); margin-bottom: 4px; }
+.tip .row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.tip .row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.tip .row b { color: var(--ink-strong); }
+.tip .key { width: 12px; height: 2px; border-radius: 1px; display: inline-block; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: start; font-weight: 600; color: var(--ink-2); font-size: 12px; padding: 8px 8px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td.n, th.n { text-align: end; }
+.tablecard { padding: 0; overflow: hidden; }
+.tablecard .ttl { padding: 14px 16px 10px; }
+.tablecard .scroll { overflow-x: auto; max-height: 460px; overflow-y: auto; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 8px; font-size: 12px; font-weight: 550; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.badge.g { background: var(--good-wash); color: var(--good); }
+.badge.r { background: var(--bad-wash); color: var(--bad); }
+.badge.b { background: rgba(42, 120, 214, .12); color: var(--s1); }
+.dom { color: var(--muted); font-size: 12px; }
+.bar-cell { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.bar-cell .track { width: 90px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.bar-cell .fill { height: 100%; background: var(--s1); border-radius: 3px; }
+.empty { color: var(--muted); padding: 20px; text-align: center; }
+.foot { color: var(--muted); font-size: 12px; margin-top: 18px; line-height: 1.7; }
+.loading { opacity: .55; transition: opacity .2s; }
+/* emails tab */
+.em-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.em-ctrl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.em-auto-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.em-auto-top h2 { font-size: 16px; margin: 0; }
+.em-dots { display: inline-flex; gap: 4px; }
+.em-dot { width: 22px; height: 22px; border-radius: 6px; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; border: 1px dashed var(--border); color: var(--muted); background: var(--surface); }
+.em-dot.sent { border: 0; background: var(--surface-2); color: var(--ink-2); }
+.em-dot.open { border: 0; background: rgba(42, 120, 214, .14); color: var(--s1); }
+.em-dot.click { border: 0; background: var(--s1); color: #fff; }
+.em-dot.bounce { border: 0; background: var(--bad-wash); color: var(--bad); }
+.em-key { display: flex; gap: 12px; flex-wrap: wrap; color: var(--ink-2); font-size: 12px; align-items: center; }
+.em-key span { display: inline-flex; gap: 5px; align-items: center; }
+.em-key .em-dot { width: 16px; height: 16px; font-size: 9px; }
+.em-over { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 22px; }
+.em-over .card { cursor: pointer; display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.em-over .card:hover { border-color: var(--s1); }
+.em-over h3 { font-size: 14px; margin: 0; color: var(--ink-strong); }
+.em-over .what { color: var(--ink-2); font-size: 12px; line-height: 1.5; min-height: 36px; }
+.em-over .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; border-top: 1px solid var(--border); padding-top: 8px; }
+.em-over .nums b { display: block; font-size: 16px; color: var(--ink-strong); }
+.em-over .nums span { font-size: 11px; color: var(--muted); }
+.em-sec { scroll-margin-top: 12px; }
+.em-note { background: rgba(42, 120, 214, .08); color: var(--ink); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+.err { max-width: 520px; margin: 80px auto; text-align: center; color: var(--ink-2); font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">A</div>
+  <div><div class="app">Auto Blogs Agent AI Blog Posts</div><div class="sub">נתוני האפליקציה משופיפיי</div></div>
+  <div class="sp"></div>
+  <div class="upd" id="upd"></div>
+</div>
+<div class="wrap" id="app">
+  <div class="head">
+    <div><h1>סקירה כללית</h1><p id="sub">טוען נתונים…</p></div>
+    <div class="sp"></div>
+  </div>
+  <div class="filters" id="filters">
+    <div class="seg" id="seg" role="group" aria-label="תקופה">
+      <button data-p="mtd" title="מתחילת החודש הנוכחי ועד היום">החודש</button>
+      <button data-p="7">7 ימים</button>
+      <button data-p="30" aria-pressed="true">30 ימים</button>
+      <button data-p="90">90 ימים</button>
+      <button data-p="365">12 חודשים</button>
+      <button data-p="all">מאז ההשקה</button>
+    </div>
+    <span class="range" id="range"></span>
+    <span style="flex:1"></span>
+    <button class="btn" id="refresh" title="מושך עכשיו את הנתונים האחרונים משופיפיי">רענון</button>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist">
+    <button role="tab" data-t="money" aria-selected="true">כסף</button>
+    <button role="tab" data-t="users" aria-selected="false">משתמשים</button>
+    <button role="tab" data-t="blogs" aria-selected="false">בלוגים</button>
+    <button role="tab" data-t="emails" aria-selected="false">מיילים</button>
+    <button role="tab" data-t="support" aria-selected="false">שירות לקוחות</button>
+  </nav>
+
+  <section data-tab="money">
+    <div class="grid g-hero">
+      <div class="card">
+        <div class="mrr-top"><span class="mrr-label" title="כל מה שחנויות שילמו בתקופה שבחרת: מנויים ומאמרים נוספים, לפני העמלה של שופיפיי">מחזור בתקופה</span><span id="revDelta"></span></div>
+        <div class="mrr-val num" id="revVal">—</div>
+        <div class="mrr-sub" id="revSub"></div>
+        <div class="legend" id="revHeroLegend" style="margin-top:10px"></div>
+        <div class="chart" id="cRevHero"></div>
+      </div>
+      <div class="card">
+        <div class="mrr-top"><span class="mrr-label" title="הכנסה חודשית קבועה: סכום המנויים בתשלום שפעילים עכשיו, במחיר המחירון, בלי חיובי מאמרים נוספים">MRR</span><span id="mrrDelta"></span></div>
+        <div class="mrr-val num" id="mrrVal">—</div>
+        <div class="mrr-sub" id="mrrSub"></div>
+        <div class="legend" id="mrrLegend" style="margin-top:10px"></div>
+        <div class="chart" id="cMrr"></div>
+      </div>
+    </div>
+    <div class="card now-card">
+      <h2>המצב עכשיו</h2>
+      <p class="hint">נכון לעדכון האחרון, בלי קשר לתקופה שנבחרה</p>
+      <div class="now-list" id="nowMoney"></div>
+    </div>
+    <div class="grid g-kpi" id="kpiMoney"></div>
+    <div class="grid g-2">
+      <div class="card">
+        <h2>הכנסה נטו לפי סוג</h2>
+        <p class="hint">מה שנכנס בפועל אחרי עמלות שופיפיי, לפי <span class="unit"></span></p>
+        <div class="legend" id="revLegend"></div>
+        <div class="chart" id="cRev"></div>
+      </div>
+      <div class="card">
+        <h2>תנועות MRR</h2>
+        <p class="hint">מאיפה הגיע ולאן הלך ה-MRR, לפי <span class="unit"></span></p>
+        <div class="legend" id="movLegend"></div>
+        <div class="chart" id="cMov"></div>
+      </div>
+    </div>
+    <div class="grid g-2">
+      <div class="card">
+        <h2>מנויים בתשלום</h2>
+        <p class="hint">כמה חנויות משלמות על תוכנית, בסוף כל יום</p>
+        <div class="chart" id="cPay"></div>
+      </div>
+      <div class="card tablecard">
+        <div class="ttl"><h2>תוכניות</h2><p class="hint" style="margin:0">חנויות מותקנות לפי התוכנית שלהן עכשיו</p></div>
+        <div class="scroll"><table id="tPlans"></table></div>
+      </div>
+    </div>
+    <div class="card tablecard" style="margin-bottom:12px">
+      <div class="ttl"><h2>כמה כל לקוח משלם</h2><p class="hint" style="margin:0" id="custHint"></p></div>
+      <div class="scroll"><table id="tCust"></table></div>
+    </div>
+    <div class="card tablecard">
+      <div class="ttl"><h2>הלקוחות שהכניסו הכי הרבה</h2><p class="hint" style="margin:0">הכנסה נטו מאז ההשקה, כולל חנויות שכבר הסירו</p></div>
+      <div class="scroll"><table id="tTop"></table></div>
+    </div>
+  </section>
+
+  <section data-tab="users" hidden>
+    <div class="card now-card">
+      <h2>המצב עכשיו</h2>
+      <p class="hint">נכון לעדכון האחרון, בלי קשר לתקופה שנבחרה</p>
+      <div class="now-list" id="nowUsers"></div>
+    </div>
+    <div class="grid g-kpi" id="kpiUsers"></div>
+    <div class="grid g-2">
+      <div class="card">
+        <h2>מה קורה לחנות אחרי שהיא מתקינה</h2>
+        <p class="hint" id="funnelHint"></p>
+        <div class="funnel" id="funnel"></div>
+      </div>
+      <div class="card tablecard">
+        <div class="ttl"><h2>כמה זמן החזיקו לפני שהסירו</h2><p class="hint" style="margin:0" id="lifeHint"></p></div>
+        <div class="scroll"><table id="tLife"></table></div>
+      </div>
+    </div>
+    <div class="grid g-2">
+      <div class="card">
+        <h2>התקנות והסרות</h2>
+        <p class="hint">לפי <span class="unit"></span></p>
+        <div class="legend" id="instLegend"></div>
+        <div class="chart" id="cInst"></div>
+      </div>
+      <div class="card">
+        <h2>חנויות מותקנות</h2>
+        <p class="hint">כמה חנויות מחזיקות את האפליקציה בסוף כל יום</p>
+        <div class="legend" id="baseLegend"></div>
+        <div class="chart" id="cBase"></div>
+      </div>
+    </div>
+    <div class="grid g-2">
+      <div class="card tablecard">
+        <div class="ttl"><h2>למה מסירים</h2><p class="hint" style="margin:0" id="reasonsHint"></p></div>
+        <div class="scroll"><table id="tReasons"></table></div>
+      </div>
+      <div class="card tablecard">
+        <div class="ttl"><h2>פעילות אחרונה</h2><p class="hint" style="margin:0">התקנות, הסרות ושינויי תוכנית</p></div>
+        <div class="scroll"><table id="tRecent"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-tab="blogs" hidden>
+    <div class="grid g-kpi" id="kpiBlogs"></div>
+    <div class="grid g-2">
+      <div class="card">
+        <h2>מאמרים נוספים שחויבו</h2>
+        <p class="hint">מאמרים מעבר למכסה של התוכנית, שהחנות שילמה עליהם, לפי <span class="unit"></span></p>
+        <div class="chart" id="cUsage"></div>
+      </div>
+      <div class="card">
+        <h2>עוד לא מחובר: הבלוגים עצמם</h2>
+        <div class="soon">
+          הנתונים על הבלוגים עצמם נמצאים במסד הנתונים של האפליקציה, לא בשופיפיי. כשנחבר אליו גישת קריאה בלבד, יופיע כאן:
+          <ul>
+            <li>כמה בלוגים נוצרו היום ובכל תקופה, ובכמה חנויות</li>
+            <li>איך נוצרו: אוטומטית על ידי הסוכן או ידנית על ידי הסוחר</li>
+            <li>על מה התבססו: נישה, מוצר או Search Console</li>
+            <li>כמה פורסמו וכמה נשארו טיוטה, ובאילו שפות</li>
+            <li>כמה חנויות נכנסות לאפליקציה בפועל</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-tab="emails" hidden>
+    <div id="emGate" class="card soon" style="margin-bottom:12px">טוען…</div>
+    <div id="emApp" hidden>
+      <div class="em-head">
+        <div><h2 style="font-size:18px;margin:0">מיילים</h2><p class="hint" style="margin:2px 0 0">כל המיילים שהאפליקציה שולחת לחנויות: מה פעיל, למי נשלח, כמה פתחו, כמה הקליקו ומה קרה אחר כך.</p></div>
+        <div class="em-ctrl">
+          <div class="seg" id="emDays"><button data-d="7">7 ימים</button><button data-d="30" aria-pressed="true">30 ימים</button><button data-d="90">90 ימים</button><button data-d="all">הכול</button></div>
+          <div class="seg" id="emEnv"><button data-e="prod">אפליקציה אמיתית</button><button data-e="test">אתר הבדיקות</button></div>
+        </div>
+      </div>
+      <div id="emNote"></div>
+      <div id="emBody"></div>
+    </div>
+  </section>
+
+  <section data-tab="support" hidden>
+    <div id="supGate" class="card soon" style="margin-bottom:12px">טוען…</div>
+    <div id="supApp" hidden>
+      <div class="sup-head">
+        <div><h2 style="font-size:18px">שירות לקוחות</h2><p class="hint" style="margin:2px 0 0">בוחרים לקוח, בוחרים מה לתת, ומאשרים. כל פעולה נשמרת בהיסטוריה של הלקוח.</p></div>
+        <span id="supEnv" class="badge"></span>
+      </div>
+      <ol class="steps" id="supSteps"><li data-s="1"><b>1</b>בחירת לקוח</li><li data-s="2"><b>2</b>מה לתת</li><li data-s="3"><b>3</b>פרטים ואישור</li></ol>
+      <div class="grid sup-grid">
+        <div class="card pick">
+          <input id="supQ" type="search" placeholder="חיפוש: שם החנות, דומיין או מייל" autocomplete="off">
+          <div class="pick-tabs" id="supListTabs"><button data-l="paying" aria-pressed="true">משלמים</button><button data-l="recent">התקינו לאחרונה</button><button data-l="search">תוצאות חיפוש</button></div>
+          <div class="pick-list" id="supList"></div>
+        </div>
+        <div id="supMain"><div class="card empty">בוחרים לקוח מהרשימה מימין</div></div>
+      </div>
+      <details class="card help">
+        <summary>איך זה עובד, ומה ההבדל בין זיכוי להחזר</summary>
+        <ul>
+          <li><b>זיכוי (קרדיט):</b> סכום בדולרים שנכנס לחשבון של החנות בשופיפיי ומתקזז אוטומטית מהחיוב הבא שלה על האפליקציה. מתאים לפיצוי על תקלה או למחווה.</li>
+          <li><b>החזר כספי:</b> אותו מנגנון של שופיפיי, אבל נרשם כהחזר על חיוב. שופיפיי לא מחזירה לכרטיס האשראי דרך אפליקציה: הכסף חוזר כזיכוי לחיובים הבאים.</li>
+          <li><b>בלוגים במתנה:</b> בלוגים מעבר למכסה של התוכנית. כשהחנות עוברת את המכסה, המתנות מנוצלות קודם, ורק אחריהן יש חיוב על מאמר נוסף.</li>
+          <li><b>ימים בלי חיוב:</b> עד התאריך שבוחרים, החנות לא מחויבת על מאמרים מעבר למכסה.</li>
+          <li><b>מנוי בחינם:</b> נוצר קישור לתוכנית בתשלום בהנחה של 100% לכמה חודשים. שולחים אותו לסוחר, והמנוי מתחיל רק אחרי שהוא מאשר. אחרי החודשים החינמיים המנוי ממשיך במחיר הרגיל, אלא אם הסוחר מבטל.</li>
+          <li><b>הארכת ניסיון:</b> מוסיפה ימים למנוי שנמצא עכשיו בתקופת ניסיון בשופיפיי.</li>
+          <li>קרדיט והחזר אי אפשר לבטל אחרי שניתנו. בחנויות פיתוח הכול נרשם כבדיקה, בלי כסף אמיתי.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+// Lives at crm.tripleboost.net/autoseo/#<key>. The key stays in the hash (never in server logs) and goes to the
+// autoseoStats edge function as a header. The data comes from the Shopify Partner API and refreshes every 12 hours.
+const FN = "https://bbupowzicprgtfltyepd.supabase.co/functions/v1/autoseoStats";
+const KEY_STORE = "autoseo-board-key";
+let P = null;
+const TABS = ["money", "users", "blogs", "emails", "support"];
+const state = { period: "30", tab: TABS.includes(new URLSearchParams(location.search).get("tab")) ? new URLSearchParams(location.search).get("tab") : "money" };
+function showTab(t) {
+  state.tab = t;
+  document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.t === t)));
+  document.querySelectorAll("section[data-tab]").forEach((s) => (s.hidden = s.dataset.tab !== t));
+  $("filters").style.display = t === "support" || t === "emails" ? "none" : "";
+  if (t === "support" && window.SupportUI) window.SupportUI.open();
+  if (t === "emails" && window.EmailsUI) window.EmailsUI.open();
+  const u = new URL(location.href); u.searchParams.set("tab", t); history.replaceState(null, "", u);
+}
+
+// ---------- helpers ----------
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "style") n.style.cssText = v; else if (k === "title") n.title = v; else n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+const usd = (v, d) => {
+  const a = Math.abs(v), dec = d ?? (a < 100 && a % 1 ? 2 : 0);
+  return (v < 0 ? "−" : "") + "$" + a.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+};
+const usdShort = (v) => {
+  const a = Math.abs(v), s = v < 0 ? "−" : "";
+  return a >= 1000 ? s + "$" + (a / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "K" : s + "$" + Math.round(a);
+};
+const int = (v) => Math.round(v).toLocaleString("en-US");
+const pct = (v, d = 1) => (isFinite(v) ? v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 }) + "%" : "—");
+const numSpan = (t) => el("span", { class: "num" }, t);
+const MONTHS = ["ינו׳", "פבר׳", "מרץ", "אפר׳", "מאי", "יוני", "יולי", "אוג׳", "ספט׳", "אוק׳", "נוב׳", "דצמ׳"];
+const dLabel = (s, withYear) => { const [y, m, d] = s.split("-").map(Number); return `${d} ${MONTHS[m - 1]}` + (withYear ? ` ${String(y).slice(2)}` : ""); };
+const mLabel = (s) => { const [y, m] = s.split("-").map(Number); return `${MONTHS[m - 1]} ${String(y).slice(2)}`; };
+const sum = (k, a, b) => { let t = 0; const arr = P.series[k]; for (let i = Math.max(0, a); i <= b; i++) t += arr[i] || 0; return t; };
+const at = (k, i) => (i < 0 ? 0 : P.series[k][i]);
+
+// ---------- period ----------
+function range() {
+  const N = P.days.length, end = N - 1;
+  const launch = Math.max(0, P.days.indexOf(P.launch_day));
+  let start, prev;
+  if (state.period === "all") { start = launch; prev = null; }
+  else if (state.period === "mtd") {
+    // this month so far, against the same days of last month
+    const ym = P.days[end].slice(0, 7), [y, m] = ym.split("-").map(Number);
+    start = Math.max(0, P.days.indexOf(ym + "-01"));
+    const pm = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+    const a = P.days.indexOf(pm + "-01");
+    prev = a < 0 ? null : { a, b: Math.min(start - 1, a + (end - start)) };
+  } else {
+    start = Math.max(0, end - Number(state.period) + 1);
+    prev = { a: start - (end - start + 1), b: start - 1 };
+  }
+  const len = end - start + 1;
+  return { start, end, len, prev: prev && prev.a >= launch ? prev : null };
+}
+function buckets(r) {
+  const out = [];
+  if (r.len <= 31) {
+    for (let i = r.start; i <= r.end; i++) out.push({ a: i, b: i, label: dLabel(P.days[i]), long: dLabel(P.days[i], true) });
+  } else if (r.len <= 120) {
+    for (let b = r.end; b >= r.start; b -= 7) {
+      const a = Math.max(r.start, b - 6);
+      out.unshift({ a, b, label: dLabel(P.days[a]), long: `${dLabel(P.days[a])} – ${dLabel(P.days[b], true)}` });
+    }
+  } else {
+    let a = r.start;
+    for (let i = r.start; i <= r.end; i++) {
+      if (i === r.end || P.days[i + 1].slice(0, 7) !== P.days[i].slice(0, 7)) {
+        out.push({ a, b: i, label: mLabel(P.days[i]), long: mLabel(P.days[i]) + (a !== i && (P.days[a].slice(8) !== "01" || i === r.end) ? ` (${dLabel(P.days[a])}–${dLabel(P.days[i])})` : "") });
+        a = i + 1;
+      }
+    }
+  }
+  return out;
+}
+const unitName = (r) => (r.len <= 31 ? "יום" : r.len <= 120 ? "שבוע" : "חודש");
+
+// ---------- deltas ----------
+function delta(cur, prev, goodWhenUp = true, kind = "pct") {
+  if (prev == null) return null;
+  let text, dir;
+  if (kind === "pts") { const d = cur - prev; dir = Math.sign(Math.round(d * 10)); text = (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " נק׳"; }
+  else if (prev === 0) { if (cur === 0) { dir = 0; text = "0%"; } else return el("span", { class: "delta " + ((cur > 0) === goodWhenUp ? "good" : "bad") }, cur > 0 ? "↑ חדש" : "↓"); }
+  else { const d = ((cur - prev) / Math.abs(prev)) * 100; dir = Math.sign(Math.round(d)); text = Math.abs(d) >= 1000 ? ">999%" : Math.abs(Math.round(d)) + "%"; }
+  if (!dir) return el("span", { class: "delta flat" }, "— " + text.replace(/^[+−]/, ""));
+  const good = (dir > 0) === goodWhenUp;
+  return el("span", { class: "delta " + (good ? "good" : "bad"), title: good ? "שיפור מול התקופה הקודמת" : "ירידה מול התקופה הקודמת" }, (dir > 0 ? "↑ " : "↓ "), numSpan(kind === "pts" ? text.replace(/^[+−]/, "") : text));
+}
+
+// ---------- charts ----------
+const tipEl = () => { let t = document.querySelector(".tip.g"); if (!t) { t = el("div", { class: "tip g" }); document.body.append(t); } return t; };
+function showTip(evt, title, rows) {
+  const t = tipEl();
+  t.replaceChildren(el("div", { class: "t" }, title), ...rows.map((r) =>
+    el("div", { class: "row" }, el("span", {}, el("i", { class: "key", style: `background:${r.color}` }), r.name), el("b", { class: "num" }, r.value))));
+  t.style.display = "block";
+  const w = t.offsetWidth, h = t.offsetHeight;
+  let x = evt.pageX + 14, y = evt.pageY - h - 10;
+  if (x + w > window.scrollX + document.documentElement.clientWidth - 8) x = evt.pageX - w - 14;
+  if (y < window.scrollY + 4) y = evt.pageY + 14;
+  t.style.left = x + "px"; t.style.top = y + "px";
+}
+const hideTip = () => { tipEl().style.display = "none"; };
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const SVGNS = "http://www.w3.org/2000/svg";
+const S = (tag, attrs = {}) => { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+function niceTicks(min, max, count = 4) {
+  if (min === max) { max = min + 1; }
+  const span = max - min, step0 = span / count, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step;
+  const out = []; for (let v = lo; v <= hi + step / 2; v += step) out.push(Math.round(v * 1e6) / 1e6);
+  return out;
+}
+function legend(id, items, line) {
+  $(id).replaceChildren(...items.map((s) => el("span", {}, el("i", { class: line ? "ln" : "", style: `background:${s.color}` }), s.name)));
+}
+
+// line chart: labels[], series[{name,color,values,area}], fmt, tickFmt
+function lineChart(id, labels, series, fmt, tickFmt, height = 220) {
+  const box = $(id); box.replaceChildren();
+  const W = box.clientWidth || 600, H = height, L = 46, R = 8, T = 8, B = 24;
+  const all = series.flatMap((s) => s.values);
+  const ticks = niceTicks(Math.min(0, ...all), Math.max(...all, 0.0001));
+  const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+  const n = labels.length;
+  const X = (i) => L + (n === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (n - 1));
+  const Y = (v) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" });
+  const ax = S("g", { class: "axis" });
+  for (const t of ticks) {
+    ax.append(S("line", { x1: L, x2: W - R, y1: Y(t), y2: Y(t), class: t === 0 ? "zero" : "gridline" }));
+    const tx = S("text", { x: L - 8, y: Y(t) + 4, "text-anchor": "end" }); tx.textContent = tickFmt(t); ax.append(tx);
+  }
+  const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - L - R) / 70))));
+  for (let i = 0; i < n; i += every) {
+    const tx = S("text", { x: X(i), y: H - 6, "text-anchor": i === 0 ? "start" : "middle" }); tx.textContent = labels[i].short; ax.append(tx);
+  }
+  svg.append(ax);
+  for (const s of series) {
+    const pts = s.values.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`);
+    if (s.area) {
+      const gid = id + "g" + series.indexOf(s);
+      const grad = S("linearGradient", { id: gid, x1: 0, x2: 0, y1: 0, y2: 1 });
+      grad.append(S("stop", { offset: "0", "stop-color": s.color, "stop-opacity": "0.18" }), S("stop", { offset: "1", "stop-color": s.color, "stop-opacity": "0" }));
+      const defs = S("defs"); defs.append(grad); svg.append(defs);
+      svg.append(S("path", { d: `M${X(0)},${Y(Math.max(y0, 0))}L${pts.join("L")}L${X(n - 1)},${Y(Math.max(y0, 0))}Z`, fill: `url(#${gid})` }));
+    }
+    svg.append(S("path", { d: "M" + pts.join("L"), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash || "" }));
+  }
+  const cross = S("line", { y1: T, y2: H - B, stroke: css("--muted"), "stroke-width": 1, "stroke-dasharray": "3 3", visibility: "hidden" });
+  const dots = series.map((s) => S("circle", { r: 4, fill: s.color, stroke: css("--surface"), "stroke-width": 2, visibility: "hidden" }));
+  svg.append(cross, ...dots);
+  const hit = S("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent", tabindex: 0 });
+  const move = (evt) => {
+    const rect = svg.getBoundingClientRect(), px = ((evt.clientX - rect.left) / rect.width) * W;
+    const i = Math.max(0, Math.min(n - 1, Math.round(((px - L) / (W - L - R)) * (n - 1))));
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+    series.forEach((s, k) => { dots[k].setAttribute("cx", X(i)); dots[k].setAttribute("cy", Y(s.values[i])); dots[k].setAttribute("visibility", "visible"); });
+    showTip(evt, labels[i].long, series.map((s) => ({ name: s.name, color: s.color, value: fmt(s.values[i]) })));
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); });
+  svg.append(hit);
+  box.append(svg);
+}
+
+// bar chart: labels[], series[{name,color,values}], stacked → stacks (negatives stack downward), else grouped
+function barChart(id, labels, series, fmt, tickFmt, { stacked = true, height = 220, totalName, extra } = {}) {
+  const box = $(id); box.replaceChildren();
+  const W = box.clientWidth || 600, H = height, L = 46, R = 8, T = 8, B = 24;
+  const n = labels.length;
+  let lo = 0, hi = 0;
+  for (let i = 0; i < n; i++) {
+    if (stacked) {
+      let p = 0, m = 0; for (const s of series) { const v = s.values[i]; if (v >= 0) p += v; else m += v; }
+      hi = Math.max(hi, p); lo = Math.min(lo, m);
+    } else for (const s of series) { hi = Math.max(hi, s.values[i]); lo = Math.min(lo, s.values[i]); }
+  }
+  const ticks = niceTicks(lo, hi || 1);
+  const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+  const Y = (v) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+  const band = (W - L - R) / n, gap = Math.min(10, band * 0.28);
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" });
+  const ax = S("g", { class: "axis" });
+  for (const t of ticks) {
+    ax.append(S("line", { x1: L, x2: W - R, y1: Y(t), y2: Y(t), class: t === 0 ? "zero" : "gridline" }));
+    const tx = S("text", { x: L - 8, y: Y(t) + 4, "text-anchor": "end" }); tx.textContent = tickFmt(t); ax.append(tx);
+  }
+  const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - L - R) / 62))));
+  for (let i = 0; i < n; i += every) {
+    const tx = S("text", { x: L + band * i + band / 2, y: H - 6, "text-anchor": "middle" }); tx.textContent = labels[i].short; ax.append(tx);
+  }
+  svg.append(ax);
+  const surface = css("--surface");
+  for (let i = 0; i < n; i++) {
+    const g = S("g", { tabindex: 0 });
+    const x0 = L + band * i + gap / 2, bw = band - gap;
+    if (stacked) {
+      let p = 0, m = 0;
+      for (const s of series) {
+        const v = s.values[i]; if (!v) continue;
+        const a = v >= 0 ? p : m, b = a + v;
+        if (v >= 0) p = b; else m = b;
+        const yTop = Y(Math.max(a, b)), h = Math.max(0, Math.abs(Y(a) - Y(b)) - 1);
+        g.append(S("rect", { x: x0, y: yTop + (v >= 0 ? 1 : 0), width: Math.max(1, bw), height: Math.max(h, 0.5), rx: Math.min(3, bw / 3), fill: s.color, stroke: surface, "stroke-width": 0 }));
+      }
+    } else {
+      const k = series.length, sw = (bw - (k - 1) * 2) / k;
+      series.forEach((s, j) => {
+        const v = s.values[i]; const yTop = Y(Math.max(0, v)), h = Math.abs(Y(v) - Y(0));
+        g.append(S("rect", { x: x0 + j * (sw + 2), y: yTop, width: Math.max(1, sw), height: Math.max(h, v ? 1 : 0), rx: Math.min(3, sw / 3), fill: s.color }));
+      });
+    }
+    const hit = S("rect", { x: L + band * i, y: T, width: band, height: H - T - B, fill: "transparent" });
+    g.append(hit);
+    g.addEventListener("pointermove", (evt) => {
+      g.style.opacity = 0.85;
+      const rows = series.map((s) => ({ name: s.name, color: s.color, value: fmt(s.values[i]) }));
+      if (totalName) rows.push({ name: totalName, color: "transparent", value: fmt(series.reduce((t, s) => t + s.values[i], 0)) });
+      if (extra) rows.push(...extra(i));
+      showTip(evt, labels[i].long, rows);
+    });
+    g.addEventListener("pointerleave", () => { g.style.opacity = 1; hideTip(); });
+    svg.append(g);
+  }
+  box.append(svg);
+}
+
+// ---------- render ----------
+// The merchant's answer arrives in the store's language; group the common ones in Hebrew.
+const REASONS = [
+  [/^$/, "לא ציינו סיבה"],
+  [/scheduled_cancellation/i, "ביטול מתוזמן"],
+  [/testing multiple|plusieurs|mehrere|varias|meerdere|più app|több alkalmazás|test|测试|テスト/i, "בודקים כמה אפליקציות"],
+  [/niet tevreden/i, "חסרות יכולות / לא מרוצים"],
+  [/not using|n'utilise|nicht (mehr )?genutzt|non (la )?uso|no (la )?uso|pas utilis|not needed|gebruik.*niet|不使用|使用していない/i, "לא משתמשים באפליקציה כרגע"],
+  [/expensive|cher|teuer|cost|car[oa]|precio|duur|太贵|高い/i, "יקר מדי"],
+  [/not satisfied|limited or missing|missing features|fonctionnalit|funktionen/i, "חסרות יכולות / לא מרוצים"],
+  [/not working|compatible|fonctionne pas|funktioniert nicht|non funziona/i, "לא עובד או לא מתאים לחנות"],
+  [/clos|pausing|fermeture|schlie|chiusura|cierre|pause/i, "החנות נסגרת או בהפסקה"],
+  [/hard to set up|difficult|schwierig|difficile/i, "קשה להקים או להשתמש"],
+  [/^(other|autre|altro|andere|otro|outro)/i, "אחר"],
+];
+const reasonHe = (r) => { for (const [re, he] of REASONS) if (re.test(r || "")) return he; return r; };
+const EVENT_HE = {
+  RELATIONSHIP_INSTALLED: ["התקנה", "b"], RELATIONSHIP_UNINSTALLED: ["הסרה", "r"],
+  RELATIONSHIP_DEACTIVATED: ["החנות נסגרה", ""], RELATIONSHIP_REACTIVATED: ["החנות נפתחה מחדש", ""],
+  SUBSCRIPTION_CHARGE_ACTIVATED: ["הפעיל תוכנית", "g"], SUBSCRIPTION_CHARGE_CANCELED: ["ביטל תוכנית", "r"],
+  SUBSCRIPTION_CHARGE_EXPIRED: ["אישור תוכנית פג", ""], SUBSCRIPTION_CHARGE_DECLINED: ["דחה את החיוב", ""],
+  SUBSCRIPTION_CHARGE_FROZEN: ["המנוי הוקפא", ""], SUBSCRIPTION_CHARGE_UNFROZEN: ["המנוי חודש", "g"],
+  SUBSCRIPTION_CAPPED_AMOUNT_UPDATED: ["עדכן תקרת חיוב", ""], CREDIT_APPLIED: ["זיכוי", ""],
+};
+const planHe = (p) => (p === "Free" ? "חינם" : p);
+function ago(iso) {
+  const m = (Date.now() - Date.parse(iso)) / 60000;
+  if (m < 60) return `לפני ${Math.max(1, Math.round(m))} דק׳`;
+  if (m < 1440) return `לפני ${Math.round(m / 60)} שע׳`;
+  const d = Math.round(m / 1440); return d === 1 ? "אתמול" : `לפני ${d} ימים`;
+}
+
+function kpiTiles(id, r, tiles) {
+  $(id).replaceChildren(...tiles.map(([k, hint, f, fmt, upGood, kind]) => {
+    const cur = f(r.start, r.end), prev = r.prev && kind !== "now" ? f(r.prev.a, r.prev.b) : null;
+    let d = null;
+    if (prev != null && isFinite(cur) && isFinite(prev)) d = kind === "abs" || kind === "abs$" ? deltaAbs(cur, prev, upGood, kind === "abs$" ? (v) => usd(v) : int) : delta(cur, prev, upGood, kind === "pts" ? "pts" : "pct");
+    return el("div", { class: "card kpi" },
+      el("div", { class: "k", title: hint }, k),
+      el("div", { class: "v num" }, isFinite(cur) ? fmt(cur) : "—"),
+      el("div", {}, d || el("span", { class: "delta flat" }, kind === "now" ? "30 הימים האחרונים" : r.prev ? "אין להשוות" : "כל התקופה"), prev != null && isFinite(prev) ? el("span", { class: "was" }, "לפני: ", numSpan(fmt(prev))) : ""));
+  }));
+}
+const gross = (a, b) => sum("rev_gross", a, b);
+const rev = (a, b) => sum("rev_sub", a, b) + sum("rev_usage", a, b) + sum("rev_adj", a, b);
+const ratio = (num, den) => (a, b) => { const d = sum(den, a, b); return d ? (sum(num, a, b) / d) * 100 : NaN; };
+
+function render() {
+  const r = range(), bs = buckets(r);
+  $("range").textContent = `${dLabel(P.days[r.start], true)} – ${dLabel(P.days[r.end], true)}` +
+    (r.prev ? (state.period === "mtd" ? " · מול אותם ימים בחודש הקודם" : " · מול התקופה שלפני") : "");
+  document.querySelectorAll(".unit").forEach((n) => (n.textContent = unitName(r)));
+  const ctx = {
+    r, bs, last: P.days.length - 1,
+    C: { s1: css("--s1"), s2: css("--s2"), s3: css("--s3"), s4: css("--s4"), s5: css("--s5") },
+    bl: bs.map((b) => ({ short: b.label, long: b.long })),
+    per: (k) => bs.map((b) => sum(k, b.a, b.b)),
+    dayLabels: [],
+  };
+  for (let i = r.start; i <= r.end; i++) ctx.dayLabels.push({ short: r.len > 400 ? mLabel(P.days[i]) : dLabel(P.days[i]), long: dLabel(P.days[i], true) });
+  if (state.tab === "support" || state.tab === "emails") return;
+  ({ money: renderMoney, users: renderUsers, blogs: renderBlogs })[state.tab](ctx);
+}
+
+function renderMoney({ r, last, C, bl, per, dayLabels }) {
+  // hero: turnover in the selected period
+  const g = gross(r.start, r.end), gPrev = r.prev ? gross(r.prev.a, r.prev.b) : null;
+  $("revVal").textContent = usd(g, 2);
+  $("revDelta").replaceChildren(gPrev != null ? delta(g, gPrev) || "" : "");
+  $("revSub").replaceChildren(el("span", {},
+    "נטו אחרי עמלות: ", numSpan(usd(rev(r.start, r.end), 2)),
+    " · מנויים ", numSpan(usd(sum("rev_sub", r.start, r.end))),
+    " · מאמרים נוספים ", numSpan(usd(sum("rev_usage", r.start, r.end))),
+    gPrev != null ? el("span", {}, " · לפני: ", numSpan(usd(gPrev, 2))) : ""));
+  const grossPer = per("rev_gross"), netPer = ctxNet(per);
+  legend("revHeroLegend", [{ name: "מחזור לפי " + unitName(r), color: C.s1 }]);
+  barChart("cRevHero", bl, [{ name: "מחזור", color: C.s1, values: grossPer }], (v) => usd(v, 2), usdShort,
+    { height: 190, extra: (i) => [{ name: "נטו אחרי עמלות", color: "transparent", value: usd(netPer[i], 2) }] });
+
+  // hero MRR
+  const mrrNow = at("mrr", last), mrrStart = at("mrr", r.start - 1);
+  $("mrrVal").textContent = usd(mrrNow, 2);
+  const cmp = state.period !== "all";
+  $("mrrDelta").replaceChildren(cmp ? delta(mrrNow, mrrStart) || "" : "");
+  $("mrrSub").replaceChildren(cmp ? el("span", {}, "בתחילת התקופה: ", numSpan(usd(mrrStart, 2)), " · ARR: ", numSpan(usd(mrrNow * 12, 0))) : el("span", {}, "ARR: ", numSpan(usd(mrrNow * 12, 0))));
+  legend("mrrLegend", [{ name: "MRR בסוף כל יום", color: C.s1 }], true);
+  lineChart("cMrr", dayLabels, [{ name: "MRR", color: C.s1, values: P.series.mrr.slice(r.start, r.end + 1), area: true }], (v) => usd(v, 2), usdShort, 190);
+
+  // now
+  const paying = at("paying", last);
+  const payers30 = P.customers.filter((x) => x.rev30 > 0);
+  const rev30 = payers30.reduce((t, x) => t + x.rev30, 0);
+  $("nowMoney").replaceChildren(
+    nowItem("מנויים משלמים", int(paying), "חנויות עם תוכנית בתשלום פעילה"),
+    nowItem("ARPU", paying ? usd(mrrNow / paying, 2) : "—", "MRR ממוצע לכל מנוי משלם"),
+    nowItem("ממוצע לחנות משלמת", payers30.length ? usd(rev30 / payers30.length, 2) : "—", `נטו ב-30 יום, כולל מאמרים נוספים (${int(payers30.length)} חנויות)`),
+    nowItem("ARR", usd(mrrNow * 12, 0), "MRR כפול 12"),
+    nowItem("נכנס מאז ההשקה", usd(P.totals.lifetime_net, 0), "נטו, מנויים ומאמרים נוספים"),
+  );
+
+  const churnRate = (a, b) => { const base = at("paying", a - 1) + sum("new_paid", a, b); return base ? (sum("churned_paid", a, b) / base) * 100 : NaN; };
+  kpiTiles("kpiMoney", r, [
+    ["מחזור ממוצע ליום", "המחזור בתקופה חלקי מספר הימים בה", (a, b) => gross(a, b) / (b - a + 1), (v) => usd(v, 2), true],
+    ["הכנסה ממנויים", "נטו, חיובי התוכניות החודשיות והשנתיות", (a, b) => sum("rev_sub", a, b), usd, true],
+    ["הכנסה ממאמרים נוספים", "נטו, חיובים על מאמרים מעבר למכסה", (a, b) => sum("rev_usage", a, b), usd, true],
+    ["שינוי נטו ב-MRR", "MRR שנוסף (חדשים, שדרוגים, חזרו) פחות MRR שאבד (עזבו, שנמוכים)", (a, b) => ["mrr_new", "mrr_expansion", "mrr_reactivation", "mrr_contraction", "mrr_churn"].reduce((t, k) => t + sum(k, a, b), 0), (v) => (v > 0 ? "+" : "") + usd(v), true, "abs$"],
+    ["משלמים חדשים", "חנויות שהתחילו לשלם בפעם הראשונה", (a, b) => sum("new_paid", a, b), int, true],
+    ["משלמים שעזבו", "מנויים בתשלום שהסתיימו", (a, b) => sum("churned_paid", a, b), int, false],
+    ["נטישת משלמים", "משלמים שעזבו מתוך המשלמים שהיו בתקופה", churnRate, (v) => pct(v), false, "pts"],
+    ["MRR שאבד", "MRR של מנויים שעזבו או ירדו לתוכנית זולה יותר", (a, b) => -(sum("mrr_churn", a, b) + sum("mrr_contraction", a, b)), (v) => usd(v), false],
+  ]);
+
+  const revSeries = [
+    { name: "מנויים", color: C.s1, values: per("rev_sub") },
+    { name: "מאמרים נוספים", color: C.s2, values: per("rev_usage") },
+    { name: "החזרים והתאמות", color: C.s5, values: per("rev_adj") },
+  ];
+  legend("revLegend", revSeries);
+  barChart("cRev", bl, revSeries, (v) => usd(v, 2), usdShort, { totalName: "סה״כ" });
+  const movSeries = [
+    { name: "חדשים", color: C.s1, values: per("mrr_new") },
+    { name: "שדרוגים", color: C.s3, values: per("mrr_expansion") },
+    { name: "חזרו לשלם", color: C.s4, values: per("mrr_reactivation") },
+    { name: "שנמוכים", color: C.s5, values: per("mrr_contraction") },
+    { name: "עזבו", color: C.s2, values: per("mrr_churn") },
+  ];
+  legend("movLegend", movSeries);
+  barChart("cMov", bl, movSeries, (v) => usd(v, 2), usdShort, { totalName: "שינוי נטו" });
+  lineChart("cPay", dayLabels, [{ name: "משלמים", color: C.s1, values: P.series.paying.slice(r.start, r.end + 1), area: true }], int, (v) => int(v));
+
+  renderPlans(mrrNow);
+  renderCustomers();
+  renderTop();
+}
+const ctxNet = (per) => { const a = per("rev_sub"), b = per("rev_usage"), c = per("rev_adj"); return a.map((v, i) => v + b[i] + c[i]); };
+
+function renderUsers({ r, last, C, bl, per, dayLabels }) {
+  const installed = at("installed", last), open = at("open_installed", last);
+  const free = (P.plans.find((p) => p.plan === "Free") || {}).shops || 0;
+  const none = P.never_approved_now ?? 0;
+  $("nowUsers").replaceChildren(
+    nowItem("חנויות מותקנות", int(installed), `${int(open)} מהן חנויות פתוחות`),
+    nowItem("בלי תוכנית פעילה", int(none), `${pct((none / installed) * 100, 0)} מהמותקנות: אין להן אף תוכנית, גם לא החינמית`),
+    nowItem("בתוכנית החינמית", int(free), `${pct((free / installed) * 100, 0)} מהמותקנות`),
+    nowItem("משלמות", int(at("paying", last)), `${pct((at("paying", last) / installed) * 100, 1)} מהמותקנות`),
+  );
+  const growth = (a, b) => { const base = at("installed", a - 1); return base ? ((sum("installs", a, b) - sum("uninstalls", a, b)) / base) * 100 : NaN; };
+  kpiTiles("kpiUsers", r, [
+    ["התקנות", "כל התקנה בתקופה, כולל חנויות שחזרו", (a, b) => sum("installs", a, b), int, true],
+    ["חנויות חדשות", "חנויות שהתקינו בפעם הראשונה", (a, b) => sum("first_installs", a, b), int, true],
+    ["הסרות", "חנויות שהסירו את האפליקציה", (a, b) => sum("uninstalls", a, b), int, false],
+    ["צמיחה בתקופה", "התקנות פחות הסרות, מתוך החנויות שהיו מותקנות בתחילת התקופה", growth, (v) => (v > 0 ? "+" : "") + pct(v), true, "pts"],
+    ["אישרו תוכנית", "מתוך החנויות החדשות בתקופה: כמה אישרו תוכנית כלשהי, כולל החינמית", ratio("cohort_approved", "cohort_installs"), (v) => pct(v), true, "pts"],
+    ["הסירו תוך 24 שעות", "מתוך החנויות החדשות בתקופה: כמה הסירו ביום הראשון", ratio("cohort_bounce", "cohort_installs"), (v) => pct(v), false, "pts"],
+    ["המרה לתשלום", "מתוך החנויות החדשות בתקופה: כמה כבר שילמו. חנויות שהתקינו לאחרונה עוד לא הספיקו", ratio("cohort_paid", "cohort_installs"), (v) => pct(v), true, "pts"],
+    ["חנויות שנסגרו", "חנויות שסגרו את החנות בשופיפיי בזמן שהאפליקציה מותקנת", (a, b) => sum("closures", a, b), int, false],
+  ]);
+
+  // funnel for the stores that installed for the first time in the period
+  const n = sum("cohort_installs", r.start, r.end);
+  const steps = [
+    ["התקינו", n, C.s1],
+    ["אישרו תוכנית", sum("cohort_approved", r.start, r.end), C.s1],
+    ["שילמו", sum("cohort_paid", r.start, r.end), C.s3],
+    ["הסירו תוך 24 שעות", sum("cohort_bounce", r.start, r.end), C.s2],
+  ];
+  $("funnelHint").textContent = `${int(n)} חנויות שהתקינו בפעם הראשונה בתקופה, ומה הן עשו עד היום`;
+  $("funnel").replaceChildren(...steps.map(([k, v, c]) => el("div", { class: "row" },
+    el("div", { class: "lbl" }, k),
+    el("div", { class: "bar" }, el("span", { style: `width:${n ? Math.max(0.5, (v / n) * 100) : 0}%;background:${c}` })),
+    el("div", { class: "val num" }, int(v), el("small", {}, n ? pct((v / n) * 100, 0) : "")))));
+
+  // how long stores kept the app before uninstalling
+  const B = [["פחות משעה", 0, 1], ["1–24 שעות", 1, 24], ["1–7 ימים", 24, 168], ["7–30 ימים", 168, 720], ["חודש עד 3 חודשים", 720, 2160], ["מעל 3 חודשים", 2160, Infinity]];
+  const life = B.map(() => 0); let lt = 0;
+  for (const [i, , h] of P.uninstall_reasons) if (i >= r.start && i <= r.end && h >= 0) { const k = B.findIndex(([, a, b]) => h >= a && h < b); if (k >= 0) { life[k]++; lt++; } }
+  $("lifeHint").textContent = `${int(lt)} הסרות בתקופה, לפי כמה זמן האפליקציה הייתה מותקנת`;
+  const mx = Math.max(1, ...life);
+  $("tLife").replaceChildren(el("tbody", {}, B.map(([k], j) => el("tr", {}, el("td", {}, k),
+    el("td", { class: "n" }, el("div", { class: "bar-cell" }, el("span", { class: "num" }, `${int(life[j])} · ${lt ? pct((life[j] / lt) * 100, 0) : "0%"}`),
+      el("span", { class: "track" }, el("span", { class: "fill", style: `display:block;background:var(--s2);width:${(life[j] / mx) * 100}%` }))))))));
+
+  const instSeries = [{ name: "התקנות", color: C.s1, values: per("installs") }, { name: "הסרות", color: C.s2, values: per("uninstalls") }];
+  legend("instLegend", instSeries);
+  barChart("cInst", bl, instSeries, int, (v) => int(v), { stacked: false });
+  const baseSeries = [
+    { name: "חנויות מותקנות", color: C.s1, values: P.series.installed.slice(r.start, r.end + 1) },
+    { name: "מהן חנויות פתוחות", color: C.s3, values: P.series.open_installed.slice(r.start, r.end + 1) },
+  ];
+  legend("baseLegend", baseSeries, true);
+  lineChart("cBase", dayLabels, baseSeries, int, (v) => int(v));
+  renderReasons(r);
+  renderRecent();
+}
+
+function renderBlogs({ r, C, bl, per }) {
+  const payers = P.customers.filter((x) => x.usage30 > 0).length;
+  kpiTiles("kpiBlogs", r, [
+    ["מאמרים נוספים שחויבו", "מאמרים מעבר למכסה שחנויות שילמו עליהם", (a, b) => sum("usage_count", a, b), int, true],
+    ["הכנסה מהם", "נטו, אחרי עמלות שופיפיי", (a, b) => sum("rev_usage", a, b), usd, true],
+    ["ממוצע ליום", "מאמרים נוספים שחויבו ביום", (a, b) => sum("usage_count", a, b) / (b - a + 1), (v) => v.toLocaleString("en-US", { maximumFractionDigits: 1 }), true],
+    ["חנויות שקנו מאמרים נוספים", "ב-30 הימים האחרונים, בלי קשר לתקופה", () => payers, int, true, "now"],
+  ]);
+  barChart("cUsage", bl, [{ name: "מאמרים נוספים", color: C.s1, values: per("usage_count") }], int, (v) => int(v));
+}
+
+function deltaAbs(cur, prev, upGood, fmt = int) {
+  const d = cur - prev; if (Math.abs(d) < 0.005) return el("span", { class: "delta flat" }, "— 0");
+  const good = (d > 0) === upGood;
+  return el("span", { class: "delta " + (good ? "good" : "bad") }, d > 0 ? "↑ " : "↓ ", numSpan(fmt(Math.abs(d))));
+}
+function nowItem(k, v, s) { return el("div", {}, el("div", { class: "k" }, k), el("div", { class: "v num" }, v), el("div", { class: "s" }, s)); }
+
+function renderPlans(mrrNow) {
+  const t = $("tPlans");
+  const rows = P.plans.slice().sort((a, b) => b.mrr - a.mrr || b.shops - a.shops);
+  t.replaceChildren(
+    el("thead", {}, el("tr", {}, el("th", {}, "תוכנית"), el("th", { class: "n" }, "חנויות"), el("th", { class: "n" }, "משלמים"), el("th", { class: "n" }, "MRR"))),
+    el("tbody", {}, rows.map((p) => el("tr", {},
+      el("td", {}, el("b", {}, planHe(p.plan))),
+      el("td", { class: "n num" }, int(p.shops)),
+      el("td", { class: "n num" }, int(p.paying)),
+      el("td", { class: "n" }, el("div", { class: "bar-cell" }, el("span", { class: "num" }, usd(p.mrr, 2)),
+        el("span", { class: "track" }, el("span", { class: "fill", style: `display:block;width:${mrrNow ? (p.mrr / mrrNow) * 100 : 0}%` }))))))),
+  );
+  const noPlan = Math.max(0, P.series.installed[P.days.length - 1] - P.plans.reduce((a, p) => a + p.shops, 0));
+  if (noPlan) t.querySelector("tbody").append(el("tr", {}, el("td", {}, el("span", { class: "dom" }, "לא אישרו אף תוכנית")), el("td", { class: "n num" }, int(noPlan)), el("td", { class: "n num" }, "0"), el("td", { class: "n" }, el("div", { class: "bar-cell" }, el("span", { class: "num" }, "$0.00"), el("span", { class: "track" })))));
+}
+function renderCustomers() {
+  const rows = P.customers;
+  $("custHint").textContent = `${int(rows.length)} חנויות שמשלמות עכשיו או ששילמו משהו ב-30 הימים האחרונים`;
+  $("tCust").replaceChildren(
+    el("thead", {}, el("tr", {}, el("th", {}, "חנות"), el("th", {}, "תוכנית"), el("th", { class: "n" }, "MRR"), el("th", { class: "n" }, "שילמה ב-30 יום"),
+      el("th", { class: "n" }, "מאמרים נוספים ב-30 יום"), el("th", { class: "n" }, "משלמת מאז"), el("th", { class: "n" }, "נכנס סה״כ"))),
+    el("tbody", {}, rows.map((x) => el("tr", {},
+      el("td", {}, el("div", {}, x.name || x.shop), el("div", { class: "dom num" }, x.shop.replace(".myshopify.com", ""))),
+      el("td", {}, !x.installed ? el("span", { class: "badge r" }, "הסירו") : x.mrr > 0 ? el("span", { class: "badge g" }, planHe(x.plan)) : el("span", { class: "badge" }, planHe(x.plan || "בלי תוכנית"))),
+      el("td", { class: "n num" }, x.mrr ? usd(x.mrr, 2) : "—"),
+      el("td", { class: "n num" }, usd(x.rev30, 2)),
+      el("td", { class: "n num" }, x.usage30 ? int(x.usage30) : "—"),
+      el("td", { class: "n num" }, x.paying_since ? dLabel(x.paying_since, true) : "—"),
+      el("td", { class: "n num" }, usd(x.revenue, 2))))),
+  );
+}
+function renderReasons(r) {
+  const counts = new Map();
+  let total = 0;
+  for (const [i, reason] of P.uninstall_reasons) if (i >= r.start && i <= r.end) { const h = reasonHe(reason); counts.set(h, (counts.get(h) || 0) + 1); total++; }
+  $("reasonsHint").textContent = `${int(total)} הסרות בתקופה, לפי מה שהסוחר סימן`;
+  const rows = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  $("tReasons").replaceChildren(rows.length
+    ? el("tbody", {}, rows.map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", { class: "n" }, el("div", { class: "bar-cell" }, el("span", { class: "num" }, `${int(v)} · ${pct((v / total) * 100, 0)}`), el("span", { class: "track" }, el("span", { class: "fill", style: `display:block;background:var(--s2);width:${(v / rows[0][1]) * 100}%` })))))))
+    : el("tbody", {}, el("tr", {}, el("td", { class: "empty" }, "אין הסרות בתקופה"))));
+}
+function renderTop() {
+  $("tTop").replaceChildren(
+    el("thead", {}, el("tr", {}, el("th", {}, "חנות"), el("th", {}, "עכשיו"), el("th", { class: "n" }, "MRR"), el("th", { class: "n" }, "נכנס סה״כ"))),
+    el("tbody", {}, P.top_shops.map((x) => el("tr", {},
+      el("td", {}, el("div", {}, x.name || x.shop), el("div", { class: "dom num" }, x.shop.replace(".myshopify.com", ""))),
+      el("td", {}, !x.installed ? el("span", { class: "badge r" }, "הסירו") : x.closed ? el("span", { class: "badge" }, "החנות סגורה") : x.mrr > 0 ? el("span", { class: "badge g" }, planHe(x.plan)) : el("span", { class: "badge" }, planHe(x.plan || "בלי תוכנית"))),
+      el("td", { class: "n num" }, x.mrr ? usd(x.mrr, 2) : "—"),
+      el("td", { class: "n num" }, usd(x.revenue, 2))))),
+  );
+}
+function renderRecent() {
+  $("tRecent").replaceChildren(el("tbody", {}, P.recent.slice(0, 60).map((e) => {
+    const [he, cls] = EVENT_HE[e.type] || [e.type, ""];
+    let detail = "";
+    if (e.type === "SUBSCRIPTION_CHARGE_ACTIVATED" || e.type === "SUBSCRIPTION_CHARGE_CANCELED") detail = planHe(e.plan) + (e.amount ? ` · ${usd(e.amount, 2)}` : "");
+    if (e.type === "RELATIONSHIP_UNINSTALLED" && e.reason) detail = reasonHe(e.reason);
+    return el("tr", {},
+      el("td", {}, el("span", { class: "badge " + cls }, he), detail ? el("div", { class: "dom" }, detail) : ""),
+      el("td", {}, el("div", {}, e.name || e.shop), el("div", { class: "dom num" }, e.shop.replace(".myshopify.com", ""))),
+      el("td", { class: "n dom", title: new Date(e.t).toLocaleString("he-IL") }, ago(e.t)));
+  })));
+}
+
+// ---------- load ----------
+function boardKey() {
+  const fromHash = decodeURIComponent(location.hash.slice(1));
+  try { if (fromHash) localStorage.setItem(KEY_STORE, fromHash); return fromHash || localStorage.getItem(KEY_STORE) || ""; } catch { return fromHash; }
+}
+function fail(msg) { $("app").replaceChildren(el("div", { class: "err" }, msg)); }
+async function load(refresh = false) {
+  const key = boardKey();
+  if (!key) return fail("הקישור לא מלא. פותחים את הקישור המלא שקיבלת.");
+  document.body.classList.add("loading");
+  let res;
+  try { res = await fetch(FN + (refresh ? "?refresh=1" : ""), { headers: { "x-board-key": key }, cache: "no-store" }); }
+  catch { document.body.classList.remove("loading"); if (!P) fail("אין חיבור. מנסים שוב בעוד רגע."); return; }
+  document.body.classList.remove("loading");
+  if (res.status === 403) { try { localStorage.removeItem(KEY_STORE); } catch {} return fail("אין גישה. פותחים את הקישור המלא שקיבלת."); }
+  const data = await res.json();
+  if (!data.days) return fail("הנתונים עוד נאספים. נסו שוב בעוד כמה דקות.");
+  P = data;
+  window.__P = data;
+  if (state.tab === "support" && window.SupportUI) window.SupportUI.open();
+  const upd = new Date(P.generated_at);
+  $("upd").textContent = `עודכן ${upd.toLocaleDateString("he-IL", { day: "numeric", month: "numeric" })} ${upd.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" })}`;
+  $("sub").textContent = `${int(P.totals.shops)} חנויות התקינו מאז ההשקה ב-13.6.2025`;
+  render();
+}
+function init() {
+  $("foot").textContent =
+    "הנתונים מגיעים מממשק הפרטנרס של שופיפיי ומתעדכנים לבד פעמיים ביום (05:00 ו-17:00). כפתור \"רענון\" מושך את הנתונים מחדש, ואחרי כדקה מרעננים את הדף. " +
+    "MRR הוא מחיר המחירון של המנויים בתשלום שפעילים עכשיו (מנוי שנתי מחולק ב-12), בלי חיובי מאמרים נוספים. " +
+    "מחזור הוא כל מה שהחנויות שילמו, לפני העמלה של שופיפיי. הכנסה נטו היא מה שנשאר אחרי העמלה. \"החודש\" הוא מה-1 בחודש ועד היום, מול אותם ימים בחודש הקודם. הימים נספרים לפי שעון UTC.";
+  $("seg").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-p]"); if (!b || !P) return;
+    state.period = b.dataset.p;
+    document.querySelectorAll("#seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  });
+  showTab(state.tab);
+  $("tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-t]"); if (!b) return;
+    showTab(b.dataset.t);
+    if (P && b.dataset.t !== "support" && b.dataset.t !== "emails") render();
+  });
+  $("refresh").addEventListener("click", async () => {
+    $("refresh").disabled = true; $("refresh").textContent = "מושך משופיפיי…";
+    await load(true);
+    setTimeout(async () => { await load(); $("refresh").disabled = false; $("refresh").textContent = "רענון"; }, 45000);
+  });
+  // Charts are drawn to the card's pixel width; redraw when the width changes.
+  let rt, lastW = 0;
+  new ResizeObserver(() => {
+    const w = $("app").clientWidth;
+    if (!P || Math.abs(w - lastW) < 2) return;
+    lastW = w; clearTimeout(rt); rt = setTimeout(render, 120);
+  }).observe(document.body);
+  load();
+}
+init();
+</script>
+<script type="module">
+// "שירות לקוחות": a 3-step flow (customer → what to give → details + confirm → receipt).
+// Uses the visitor's CRM sign-in (same site, same Supabase session) and the autoseoSupport edge function,
+// which allows CRM admins only. Texts from the app/Shopify are inserted as text, never as HTML.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.86.0";
+const sb = createClient("https://bbupowzicprgtfltyepd.supabase.co", "sb_publishable_no7KUvhAdID-VYLP8jSzlg_C3CDEiG7", { auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+const SUP = "https://bbupowzicprgtfltyepd.supabase.co/functions/v1/autoseoSupport";
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v); }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+const usd = (v) => (v == null || v === "" ? "—" : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const fmtDate = (s) => (s ? new Date(String(s).replace(" ", "T")).toLocaleDateString("he-IL") : "—");
+const short = (shop) => String(shop || "").replace(".myshopify.com", "");
+const ACTION_HE = { bonus_posts: "בלוגים במתנה", bonus_post_used: "נוצל בלוג במתנה", free_days: "ימים בלי חיוב", free_plan: "מנוי בחינם", extend_trial: "הארכת ניסיון", credit: "זיכוי", refund: "החזר כספי" };
+const STATUS_HE = { done: ["בוצע", "g"], failed: ["נכשל", "r"], pending: ["ממתין לאישור הסוחר", "b"] };
+let CFG = null, started = false, listMode = "paying", searchRows = [], card = null, timer = null;
+
+async function api(op, params = {}, body) {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) throw Object.assign(new Error("no session"), { code: 401 });
+  const u = new URL(SUP); u.searchParams.set("op", op); for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  const res = await fetch(u, { method: body ? "POST" : "GET", headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const out = await res.json().catch(() => ({}));
+  if (res.status === 403) throw Object.assign(new Error("forbidden"), { code: 403, email: out.email || session.user?.email || "" });
+  if (!res.ok || out.status === false) throw new Error(out.message || out.error || "HTTP " + res.status);
+  return out;
+}
+function steps(n) { document.querySelectorAll("#supSteps li").forEach((li) => { const s = +li.dataset.s; li.className = s < n ? "done" : s === n ? "on" : ""; }); }
+// Google sign-in right from this page; Google sends the visitor back to the support tab.
+const signIn = () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/autoseo/?tab=support", queryParams: { prompt: "select_account" } } });
+const signInBtn = (label) => el("button", { class: "btn-p", onclick: signIn }, label);
+function gate(msg, link, extra) {
+  $("supGate").hidden = false; $("supApp").hidden = true;
+  $("supGate").replaceChildren(el("div", {}, msg), extra || "", link ? el("div", { style: "margin-top:8px" }, el("a", { href: link, target: "_blank", rel: "noopener" }, "להתחברות ל-CRM")) : "");
+}
+
+async function open() {
+  if (started) { if (CFG) renderList(); return; }
+  started = true;
+  gate("בודק הרשאה…");
+  try { CFG = await api("config"); }
+  catch (e) {
+    started = false;
+    if (e.code === 401) return gate("כדי לנהל לקוחות צריך להתחבר עם חשבון Google מורשה.", null,
+      el("div", { class: "btns", style: "margin-top:10px" }, signInBtn("התחברות עם Google")));
+    if (e.code === 403) return gate(`הדפדפן הזה מחובר בתור ${e.email || "חשבון אחר"}, ולחשבון הזה אין גישה לשירות לקוחות.`, null,
+      el("div", { class: "btns", style: "margin-top:10px" },
+        el("button", { class: "btn-p", onclick: async () => { await sb.auth.signOut(); signIn(); } }, "התחברות עם חשבון אחר")));
+    return gate("שגיאה: " + e.message);
+  }
+  $("supGate").hidden = true; $("supApp").hidden = false;
+  $("supEnv").className = "badge " + (CFG.env === "prod" ? "g" : "b");
+  $("supEnv").textContent = CFG.env === "prod" ? "מחובר לאפליקציה האמיתית" : "מחובר לאפליקציית הבדיקות";
+  $("supQ").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 300); });
+  $("supListTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (b) { listMode = b.dataset.l; renderList(); } });
+  steps(1); renderList();
+}
+
+// ---------- step 1: customer ----------
+function listRows() {
+  const P = window.__P;
+  if (listMode === "search") return searchRows.map((s) => ({ shop: s.shop, name: s.name, meta: s.installed ? (s.plan === "Free" ? "חינם" : s.plan || "מותקנת") : "הסירה", id: s.id, bad: !s.installed }));
+  if (!P) return [];
+  if (listMode === "paying") return (P.customers || []).map((c) => ({ shop: c.shop, name: c.name, meta: c.mrr ? `${c.plan} · ${usd(c.mrr)}` : `שילמה ${usd(c.rev30)} ב-30 יום`, bad: !c.installed }));
+  const seen = new Set(), rows = [];
+  for (const e of P.recent || []) if (e.type === "RELATIONSHIP_INSTALLED" && !seen.has(e.shop)) { seen.add(e.shop); rows.push({ shop: e.shop, name: e.name, meta: fmtDate(e.t) }); }
+  return rows.slice(0, 30);
+}
+function renderList() {
+  document.querySelectorAll("#supListTabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.l === listMode)));
+  const rows = listRows();
+  const sel = card?.data?.store?.shop;
+  $("supList").replaceChildren(...(rows.length ? rows.map((r) => el("div", { class: "pick-item" + (r.shop === sel ? " sel" : ""), onclick: () => pick(r) },
+    el("div", {}, el("div", { class: "nm" }, r.name || short(r.shop)), el("div", { class: "dom num" }, short(r.shop))),
+    el("div", { class: "meta" }, r.bad ? el("span", { class: "badge r" }, "הסירה") : r.meta))) :
+    [el("div", { class: "empty" }, listMode === "search" ? "מקלידים לפחות 2 תווים בחיפוש" : "אין נתונים להצגה")]));
+}
+async function search() {
+  const q = $("supQ").value.trim();
+  listMode = "search";
+  if (q.length < 2) { searchRows = []; return renderList(); }
+  $("supList").replaceChildren(el("div", { class: "empty" }, "מחפש…"));
+  try { searchRows = (await api("search", { q })).data?.stores || []; renderList(); }
+  catch (e) { $("supList").replaceChildren(el("div", { class: "empty" }, "שגיאה: " + e.message)); }
+}
+async function pick(r) {
+  $("supMain").replaceChildren(el("div", { class: "card empty" }, "טוען את הלקוח…"));
+  try {
+    let id = r.id;
+    if (!id) {
+      const rows = (await api("search", { q: r.shop })).data?.stores || [];
+      id = (rows.find((x) => x.shop === r.shop) || {}).id;
+      if (!id) throw new Error("החנות לא נמצאה באפליקציה");
+    }
+    card = await api("store", { id });
+    renderList(); chooseAction();
+  } catch (e) { $("supMain").replaceChildren(el("div", { class: "card empty" }, "שגיאה: " + e.message)); }
+}
+async function reload() { card = await api("store", { id: card.data.store.id }); }
+
+// ---------- store summary + history ----------
+const kv = (k, v) => el("div", {}, el("div", { class: "k" }, k), el("div", { class: "v" }, v));
+function summary() {
+  const d = card.data, s = d.store, subs = d.subscription?.subscriptions || [];
+  return el("div", { class: "card", style: "margin-bottom:12px" },
+    el("div", { class: "sum" }, el("h2", {}, s.name || short(s.shop)),
+      s.installed ? el("span", { class: "badge g" }, "מותקנת") : el("span", { class: "badge r" }, "הסירה את האפליקציה"),
+      s.is_dev_store ? el("span", { class: "badge b" }, "חנות פיתוח: חיובי בדיקה") : "",
+      el("button", { class: "btn-s", style: "margin-inline-start:auto;padding:5px 10px", onclick: () => { card = null; renderList(); steps(1); $("supMain").replaceChildren(el("div", { class: "card empty" }, "בוחרים לקוח מהרשימה מימין")); } }, "לקוח אחר")),
+    el("div", { class: "dom num" }, s.shop, s.email ? " · " + s.email : ""),
+    el("div", { class: "kv" },
+      kv("תוכנית", (s.plan === "Free" ? "חינם" : s.plan || "בלי תוכנית") + (Number(s.plan_amount) > 0 ? ` · ${usd(s.plan_amount)}` : "")),
+      kv("שילמה סה״כ", card.paid ? usd(card.paid.total) : "—"),
+      kv("ב-30 יום", card.paid ? usd(card.paid.last_30d) : "—"),
+      kv("בלוגים החודש", `${s.posts_this_month} / ${s.plan_post_limit}` + (s.bonus_posts ? ` (+${s.bonus_posts} במתנה)` : "")),
+      kv("בלי חיוב על מאמרים", s.in_free_days ? "עד " + fmtDate(s.free_days_ends_on) : "לא"),
+      kv("הותקנה", fmtDate(s.installed_at))),
+    subs.length ? el("div", { class: "dom", style: "margin-top:6px" }, "מנוי בשופיפיי: ", subs.map((x) => `${x.name} (${x.status}${x.test ? ", בדיקה" : ""}${x.trial_days ? `, ${x.trial_days} ימי ניסיון` : ""})`).join(" · ")) : "");
+}
+function history() {
+  const hist = card.data.history || [];
+  return el("details", { class: "card", style: "margin-top:12px" }, el("summary", { style: "cursor:pointer;font-weight:650" }, `היסטוריית שירות (${hist.length})`),
+    el("div", { class: "scroll", style: "margin-top:8px" }, el("table", {}, hist.length ? el("tbody", {}, hist.map((h) => {
+      const [st, cls] = STATUS_HE[h.status] || [h.status, ""]; const p = h.params || {}, r = h.result || {};
+      const detail = h.action === "bonus_posts" ? `${p.posts} בלוגים` : h.action === "free_days" ? `${p.days} ימים, עד ${fmtDate(r.free_days_ends_on)}` :
+        h.action === "free_plan" ? `${p.plan} ל-${p.months} חודשים` : h.action === "extend_trial" ? `${p.days} ימים` :
+        (h.action === "credit" || h.action === "refund") ? usd(p.amount) + (p.test ? " (בדיקה)" : "") : "";
+      return el("tr", {}, el("td", { class: "dom" }, fmtDate(h.created_at)), el("td", {}, ACTION_HE[h.action] || h.action, detail ? el("div", { class: "dom" }, detail) : ""),
+        el("td", {}, el("span", { class: "badge " + cls }, st), r.error ? el("div", { class: "dom" }, String(r.error).slice(0, 160)) : ""),
+        el("td", { class: "dom" }, h.actor || "", h.note ? el("div", {}, h.note) : ""));
+    })) : el("tbody", {}, el("tr", {}, el("td", { class: "empty" }, "עוד לא נעשו פעולות ללקוח הזה"))))));
+}
+
+// ---------- step 2: what to give ----------
+function blocks() {
+  const s = card.data.store, prod = CFG.env === "prod";
+  const shopify = !s.installed ? "האפליקציה לא מותקנת בחנות" : null;
+  return {
+    credit: !prod ? "רק באפליקציה האמיתית" : shopify || (!card.partner_shop ? "החנות לא נמצאה בפרטנרס" : null),
+    refund: !prod ? "רק באפליקציה האמיתית" : shopify || (!card.partner_shop ? "החנות לא נמצאה בפרטנרס" : null),
+    "bonus-posts": null, "free-days": null,
+    "free-plan": shopify || (!(card.data.plans || []).length ? "אין תוכניות בתשלום" : null),
+    "extend-trial": shopify || (!(card.data.subscription?.subscriptions || []).some((x) => x.trial_days > 0) ? "אין מנוי בתקופת ניסיון" : null),
+  };
+}
+const ACTIONS = [
+  { key: "credit", ic: "💵", t: "זיכוי", d: "סכום בדולרים שמתקזז מהחיוב הבא", money: true },
+  { key: "refund", ic: "↩️", t: "החזר כספי", d: "החזר על חיוב, חוזר כזיכוי", money: true },
+  { key: "bonus-posts", ic: "📝", t: "בלוגים במתנה", d: "בלוגים מעבר למכסה, בלי חיוב" },
+  { key: "free-days", ic: "📅", t: "ימים בלי חיוב", d: "בלי חיוב על מאמרים עד תאריך" },
+  { key: "free-plan", ic: "⭐", t: "מנוי בחינם", d: "תוכנית בתשלום ב-100% הנחה לכמה חודשים" },
+  { key: "extend-trial", ic: "⏳", t: "הארכת ניסיון", d: "עוד ימים בתקופת הניסיון" },
+];
+function chooseAction() {
+  steps(2);
+  const B = blocks();
+  $("supMain").replaceChildren(summary(), el("div", { class: "card" }, el("h2", {}, "מה לתת ל" + (card.data.store.name || short(card.data.store.shop)) + "?"),
+    el("div", { class: "tiles" }, ACTIONS.map((a) => el("button", { class: "tile" + (a.money ? " money" : ""), disabled: !!B[a.key], title: B[a.key] || "", onclick: () => details(a) },
+      el("span", { class: "ic" }, a.ic), el("span", { class: "t" }, a.t), el("span", { class: "d" }, B[a.key] || a.d))))), history());
+}
+
+// ---------- step 3: details, confirm, receipt ----------
+function chips(values, fmt, initial, onPick) {
+  const wrap = el("div", { class: "chips" });
+  const set = (v) => { wrap.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.v === String(v)))); onPick(v); };
+  values.forEach((v) => wrap.append(el("button", { class: "chip", "data-v": v, type: "button", onclick: () => set(v) }, fmt(v))));
+  setTimeout(() => initial != null && set(initial));
+  return wrap;
+}
+function details(a) {
+  steps(3);
+  const s = card.data.store, L = card.data.limits, name = s.name || short(s.shop), v = { note: "" };
+  const fields = [];
+  const numberField = (label, key, opts, min, max, fmt, init, step = 1) => {
+    const inp = el("input", { type: "number", min, max, step, value: init ?? "" });
+    inp.addEventListener("input", () => { v[key] = inp.value; wrap.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.v === inp.value))); });
+    const wrap = chips(opts, fmt, init, (x) => { v[key] = String(x); inp.value = x; });
+    wrap.append(el("span", { class: "dom" }, "או:"), inp);
+    fields.push(el("div", {}, el("label", {}, label), wrap));
+    v[key] = init != null ? String(init) : "";
+  };
+  if (a.money) {
+    numberField("סכום (דולר)", "amount", [5, 10, 20, 50], 0.5, CFG.max_credit, (x) => "$" + x, null, 0.01);
+    const reasons = a.key === "refund" ? ["חיוב שגוי", "הלקוח ביקש החזר", "חיוב כפול"] : ["פיצוי על תקלה", "מחווה ללקוח", "שימור לקוח"];
+    const inp = el("input", { type: "text", class: "wide", placeholder: "סיבה (חובה, נשמרת בהיסטוריה)" });
+    inp.addEventListener("input", () => (v.note = inp.value));
+    const w = chips(reasons, (x) => x, null, (x) => { v.note = x; inp.value = x; });
+    fields.push(el("div", {}, el("label", {}, "סיבה"), w, el("div", { style: "margin-top:6px" }, inp)));
+  } else {
+    if (a.key === "bonus-posts") numberField("כמה בלוגים", "posts", [3, 5, 10, 20], 1, L.bonus_posts, (x) => x, 5);
+    if (a.key === "free-days") numberField("כמה ימים", "days", [7, 14, 30, 60], 1, L.free_days, (x) => x + " ימים", 30);
+    if (a.key === "extend-trial") numberField("כמה ימים", "days", [3, 7, 14], 1, L.trial_days, (x) => x + " ימים", 7);
+    if (a.key === "free-plan") {
+      const plans = card.data.plans || [];
+      fields.push(el("div", {}, el("label", {}, "איזו תוכנית"), chips(plans.map((p) => p.plan_id), (id) => { const p = plans.find((x) => x.plan_id === id); return `${p.name} · ${usd(p.amount)}`; }, plans[plans.length - 1]?.plan_id, (x) => (v.plan_id = x))));
+      numberField("לכמה חודשים בחינם", "months", [1, 2, 3, 6], 1, L.free_months, (x) => x + (x === 1 ? " חודש" : " חודשים"), 1);
+    }
+    const inp = el("input", { type: "text", class: "wide", placeholder: "הערה (לא חובה)" });
+    inp.addEventListener("input", () => (v.note = inp.value));
+    fields.push(el("div", {}, el("label", {}, "הערה"), inp));
+  }
+  const err = el("div", { class: "dom", style: "color:var(--bad)" });
+  const next = el("button", { class: "btn-p", onclick: () => {
+    const problem = validate(a, v);
+    if (problem) return (err.textContent = problem);
+    confirmStep(a, v);
+  } }, "המשך לאישור");
+  $("supMain").replaceChildren(summary(), el("div", { class: "card form" }, el("h2", {}, a.ic + " " + a.t + " ל" + name), ...fields, err,
+    el("div", { class: "btns" }, next, el("button", { class: "btn-s", onclick: chooseAction }, "חזרה"))), history());
+}
+function validate(a, v) {
+  const n = (x) => Number(x);
+  if (a.money) { if (!(n(v.amount) >= 0.5 && n(v.amount) <= CFG.max_credit)) return `סכום בין $0.50 ל-$${CFG.max_credit}`; if ((v.note || "").trim().length < 3) return "צריך לכתוב סיבה"; }
+  if (a.key === "bonus-posts" && !(n(v.posts) >= 1 && n(v.posts) <= card.data.limits.bonus_posts)) return "מספר בלוגים לא תקין";
+  if ((a.key === "free-days" || a.key === "extend-trial") && !(n(v.days) >= 1)) return "מספר ימים לא תקין";
+  if (a.key === "free-plan" && (!v.plan_id || !(n(v.months) >= 1))) return "בוחרים תוכנית ומספר חודשים";
+  return "";
+}
+function sentence(a, v, name) {
+  const plans = card.data.plans || []; const p = plans.find((x) => x.plan_id === v.plan_id);
+  return {
+    credit: `לתת ל-${name} זיכוי של ${usd(v.amount)}`,
+    refund: `להחזיר ל-${name} ${usd(v.amount)}`,
+    "bonus-posts": `לתת ל-${name} ${v.posts} בלוגים במתנה`,
+    "free-days": `${v.days} ימים בלי חיוב על מאמרים ל-${name}`,
+    "free-plan": `מנוי ${p?.name} בחינם ל-${v.months} ${v.months == 1 ? "חודש" : "חודשים"} ל-${name}`,
+    "extend-trial": `להאריך ל-${name} את תקופת הניסיון ב-${v.days} ימים`,
+  }[a.key];
+}
+function consequences(a, v) {
+  const s = card.data.store, dev = s.is_dev_store, plans = card.data.plans || []; const p = plans.find((x) => x.plan_id === v.plan_id);
+  const list = {
+    credit: ["הסכום ייכנס לחשבון של החנות בשופיפיי ויתקזז מהחיוב הבא שלה על האפליקציה.", "אי אפשר לבטל אחרי שניתן."],
+    refund: ["שופיפיי מחזירה את הסכום כזיכוי שמתקזז מהחיובים הבאים, לא לכרטיס האשראי.", "אי אפשר לבטל אחרי שניתן."],
+    "bonus-posts": [`היתרה תעלה מ-${s.bonus_posts || 0} ל-${(s.bonus_posts || 0) + Number(v.posts)}.`, "הבלוגים במתנה מנוצלים רק אחרי שהחנות עוברת את מכסת התוכנית."],
+    "free-days": [s.in_free_days ? `התאריך יוארך מ-${fmtDate(s.free_days_ends_on)}.` : "הימים נספרים מהיום.", "בתקופה הזו אין חיוב על מאמרים מעבר למכסה."],
+    "free-plan": [`נוצר קישור לאישור. המנוי מתחיל רק כשהסוחר מאשר אותו.`, `אחרי ${v.months} ${v.months == 1 ? "חודש" : "חודשים"} המנוי ממשיך במחיר הרגיל (${usd(p?.amount)} לחודש), אלא אם הסוחר מבטל.`],
+    "extend-trial": ["החיוב הראשון יידחה במספר הימים שבחרת."],
+  }[a.key];
+  if (dev && (a.money || a.key === "free-plan")) list.push("זו חנות פיתוח, אז הפעולה נרשמת בשופיפיי כבדיקה, בלי כסף אמיתי.");
+  return list;
+}
+function confirmStep(a, v) {
+  const s = card.data.store, name = s.name || short(s.shop);
+  const go = el("button", { class: "btn-p go" }, "אישור וביצוע");
+  const back = el("button", { class: "btn-s", onclick: () => details(a) }, "חזרה לעריכה");
+  go.addEventListener("click", async () => {
+    go.disabled = true; back.disabled = true; go.textContent = "מבצע…";
+    const body = { id: s.id, action: a.key, note: v.note || "" };
+    for (const k of ["amount", "posts", "days", "months", "plan_id"]) if (v[k] != null && v[k] !== "") body[k] = k === "plan_id" ? v[k] : Number(v[k]);
+    try { const out = await api("action", {}, body); await reload(); receipt(a, v, out, null); }
+    catch (e) { try { await reload(); } catch {} receipt(a, v, null, e.message); }
+  });
+  $("supMain").replaceChildren(summary(), el("div", { class: "card" }, el("div", { class: "confirm-box" },
+    el("div", { class: "big" }, sentence(a, v, name) + "?"),
+    el("ul", {}, consequences(a, v).map((t) => el("li", {}, t))),
+    v.note ? el("div", { class: "dom", style: "margin-top:8px" }, (a.money ? "סיבה: " : "הערה: ") + v.note) : "",
+    el("div", { class: "btns", style: "margin-top:12px" }, go, back))), history());
+}
+function receipt(a, v, out, error) {
+  const s = card.data.store, name = s.name || short(s.shop);
+  const box = el("div", { class: "receipt" + (error ? " bad" : "") }, el("div", { class: "big" }, error ? "✗ הפעולה לא בוצעה" : "✓ בוצע: " + sentence(a, v, name)),
+    el("div", {}, error || ({
+      credit: "הזיכוי נוסף לחשבון של החנות בשופיפיי.", refund: "ההחזר נוסף כזיכוי לחשבון של החנות בשופיפיי.",
+      "bonus-posts": `יתרת בלוגים במתנה עכשיו: ${out?.data?.bonus_posts}.`, "free-days": `עד ${fmtDate(out?.data?.free_days_ends_on)} אין חיוב על מאמרים.`,
+      "free-plan": "שולחים לסוחר את הקישור הזה. המנוי יתחיל אחרי שהוא יאשר:", "extend-trial": "תקופת הניסיון הוארכה.",
+    }[a.key])));
+  const url = out?.data?.confirmation_url;
+  if (url) { const inp = el("input", { value: url, readonly: true }); box.append(el("div", { class: "linkbox" }, inp, el("button", { class: "btn-s", onclick: () => { inp.select(); navigator.clipboard?.writeText(url); } }, "העתקת הקישור"))); }
+  $("supMain").replaceChildren(summary(), el("div", { class: "card" }, box,
+    el("div", { class: "btns", style: "margin-top:12px" }, el("button", { class: "btn-p", onclick: chooseAction }, "פעולה נוספת לאותו לקוח"),
+      el("button", { class: "btn-s", onclick: () => { card = null; renderList(); steps(1); $("supMain").replaceChildren(el("div", { class: "card empty" }, "בוחרים לקוח מהרשימה מימין")); } }, "לקוח אחר"))), history());
+}
+
+window.SupportUI = { open };
+if (new URLSearchParams(location.search).get("tab") === "support") open();
+
+// ---------- "מיילים": the app's email automations (read only) ----------
+// Same sign-in and edge function as the support tab (op=emails). Numbers come from the app
+// (/api/support/emails): what was sent, plus Brevo's delivered/opened/clicked/bounced, synced hourly.
+const EM = { started: false, days: "30", env: null, data: null, fellBack: false };
+const emSignIn = () => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/autoseo/?tab=emails", queryParams: { prompt: "select_account" } } });
+const emPct = (a, b) => (b ? (Math.round((a / b) * 1000) / 10).toLocaleString("en-US") + "%" : "—");
+// The app stores times in UTC without a zone ("2026-11-28 16:48:18").
+const emDate = (s) => (s ? new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? s : String(s).replace(" ", "T") + "Z") : null);
+const emWhen = (s) => { const d = emDate(s); return d ? d.toLocaleDateString("he-IL", { day: "numeric", month: "numeric" }) + " " + d.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }) : "—"; };
+const emDay = (s) => { const d = emDate(s); return d ? d.toLocaleDateString("he-IL", { day: "numeric", month: "numeric", year: "2-digit" }) : "—"; };
+const EM_STATUS = {
+  in_flow: ["בזרימה", "b"], finished: ["קיבלה את כל המיילים", ""], paying: ["עברה לתשלום", "g"],
+  unsubscribed: ["ביטלה הרשמה", "r"], uninstalled: ["הסירה את האפליקציה", ""],
+};
+
+function emGate(msg, extra) {
+  $("emGate").hidden = false; $("emApp").hidden = true;
+  $("emGate").replaceChildren(el("div", {}, msg), extra || "");
+}
+
+async function emOpen() {
+  if (EM.started) return;
+  EM.started = true;
+  emGate("טוען…");
+  $("emDays").addEventListener("click", (e) => { const b = e.target.closest("[data-d]"); if (b && b.dataset.d !== EM.days) { EM.days = b.dataset.d; emLoad(); } });
+  $("emEnv").addEventListener("click", (e) => { const b = e.target.closest("[data-e]"); if (b && b.dataset.e !== EM.env) { EM.env = b.dataset.e; EM.fellBack = false; emLoad(); } });
+  await emLoad();
+}
+
+async function emLoad() {
+  document.querySelectorAll("#emDays button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === EM.days)));
+  $("emBody").classList.add("loading");
+  try {
+    const out = await api("emails", EM.env ? { days: EM.days, env: EM.env } : { days: EM.days });
+    EM.data = out.data; EM.env = out.env;
+  } catch (e) {
+    $("emBody").classList.remove("loading");
+    if (e.code === 401) { EM.started = false; return emGate("כדי לראות את המיילים צריך להתחבר עם חשבון Google מורשה.", el("div", { class: "btns", style: "margin-top:10px" }, el("button", { class: "btn-p", onclick: emSignIn }, "התחברות עם Google"))); }
+    if (e.code === 403) { EM.started = false; return emGate(`הדפדפן הזה מחובר בתור ${e.email || "חשבון אחר"}, ולחשבון הזה אין גישה.`, el("div", { class: "btns", style: "margin-top:10px" }, el("button", { class: "btn-p", onclick: async () => { await sb.auth.signOut(); emSignIn(); } }, "התחברות עם חשבון אחר"))); }
+    if (e.message === "not_live" && EM.env !== "test") { EM.env = "test"; EM.fellBack = true; return emLoad(); }
+    if (e.message === "not_live") return emGate("מעקב המיילים עוד לא עלה גם באתר הבדיקות.");
+    return emGate("שגיאה: " + e.message);
+  }
+  $("emBody").classList.remove("loading");
+  $("emGate").hidden = true; $("emApp").hidden = false;
+  document.querySelectorAll("#emEnv button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.e === EM.env)));
+  emRender();
+}
+
+function emRender() {
+  const d = EM.data;
+  $("emNote").replaceChildren(EM.fellBack ? el("div", { class: "em-note" }, "באפליקציה האמיתית זרימת המיילים עוד לא עלתה, לכן מוצגים כאן הנתונים של אתר הבדיקות.") : "");
+  $("emBody").replaceChildren(emOverview(d), ...(d.launch ? [emAnchor("em-launch", emLaunch(d.launch))] : []),
+    ...d.automations.map((a) => emAnchor("em-upgrade", emAutomation(a))),
+    ...(d.social ? [emAnchor("em-social", emSocial(d.social))] : []), ...(d.weekly ? [emAnchor("em-weekly", emWeekly(d.weekly))] : []),
+    el("div", { class: "foot" },
+      "איך סופרים: \"נמסר\", \"נפתח\" ו\"הקליק\" מגיעים מ-Brevo (שירות שליחת המיילים) ומתעדכנים פעם בשעה. אחוז הפתיחה והקליקים מחושב מתוך המיילים שנמסרו. " +
+      "פתיחה נספרת רק כשהנמען באמת פתח: טעינה אוטומטית של אפליקציית Mail באייפון לא נספרת. הקלקה על קישור ביטול ההרשמה לא נספרת כהקלקה. " +
+      "\"עברו לתשלום\" היא חנות שקיבלה לפחות מייל אחד מהזרימה ואחר כך עברה לתוכנית בתשלום. היא נספרת על המייל האחרון שקיבלה. " +
+      "\"ביטלו הרשמה\" נספר על המייל האחרון שהחנות קיבלה לפני הביטול. " +
+      (d.last_sync ? `עדכון אחרון מ-Brevo: ${emWhen(d.last_sync)}.` : "עוד לא היה עדכון מ-Brevo.")));
+}
+
+function emAutomation(a) {
+  const t = a.totals, base = t.delivered || t.sent;
+  const status = !a.enabled ? ["כבויה: לא נשלח כלום", "r"] : a.only_shops.length ? [`פעילה רק לחנויות בדיקה (${a.only_shops.length})`, "b"] : ["פעילה", "g"];
+  const head = el("div", { class: "card", style: "margin-bottom:12px" },
+    el("div", { class: "em-auto-top" }, el("h2", {}, "זרימת שדרוג: 4 מיילים לחנויות שלא משלמות"), el("span", { class: "badge " + status[1] }, status[0])),
+    el("p", { class: "hint", style: "margin:6px 0 14px" },
+      `נשלחת לחנויות שהתקינו את האפליקציה ועדיין לא משלמות, ביום ${a.days.join(", ").replace(/, (\d+)$/, " ו-$1")} אחרי ההתקנה. ` +
+      "נעצרת מיד כשהחנות עוברת לתשלום, מסירה את האפליקציה או מבטלת הרשמה. חנויות שהותקנו לפני שהזרימה עלתה לא מקבלות אותה."),
+    el("div", { class: "now-list" },
+      nowKV("חנויות שקיבלו מייל", int(t.reached), `${int(a.recipients_total)} ברשימה למטה`),
+      nowKV("מיילים שנשלחו", int(t.sent), t.failed ? `${int(t.failed)} נכשלו בשליחה` : `${int(t.delivered)} נמסרו`),
+      nowKV("אחוז פתיחה", emPct(t.opened, base), `${int(t.opened)} מתוך ${int(base)}`),
+      nowKV("אחוז הקלקה", emPct(t.clicked, base), `${int(t.clicked)} מתוך ${int(base)}`),
+      nowKV("עברו לתשלום", int(t.converted), `${emPct(t.converted, t.reached)} מהחנויות שקיבלו`),
+      nowKV("ביטלו הרשמה", int(t.unsubscribed), emPct(t.unsubscribed, t.reached) + " מהחנויות"),
+      nowKV("חזרו או סומנו כספאם", int(t.bounced + t.spam), `${int(t.bounced)} חזרו · ${int(t.spam)} ספאם`),
+      nowKV("בזרימה עכשיו", int(a.in_flow), `${int(a.queue.length)} יקבלו מייל ב-24 השעות הקרובות`)));
+
+  const max = Math.max(1, t.sent);
+  const funnelRow = (lbl, v, of) => el("div", { class: "row" }, el("div", { class: "lbl" }, lbl),
+    el("div", { class: "bar" }, el("span", { style: `width:${Math.max(v ? 1.5 : 0, (v / max) * 100)}%` })),
+    el("div", { class: "val num" }, int(v), of != null ? el("small", {}, emPct(v, of)) : ""));
+  const funnel = el("div", { class: "card" }, el("h2", {}, "מה קרה למיילים"), el("p", { class: "hint" }, "כל המיילים של הזרימה בתקופה שנבחרה"),
+    el("div", { class: "funnel" }, funnelRow("נשלחו", t.sent), funnelRow("נמסרו", t.delivered, t.sent), funnelRow("נפתחו", t.opened, base), funnelRow("הקליקו", t.clicked, base)));
+  const chartCard = el("div", { class: "card" }, el("h2", {}, "לפי יום"), el("p", { class: "hint" }, "מיילים שנשלחו בכל יום, וכמה מהם נפתחו והקליקו"),
+    el("div", { class: "legend", id: "emLegend" }), el("div", { class: "chart", id: "emChart" }));
+
+  const steps = el("div", { class: "card tablecard", style: "margin-bottom:12px" },
+    el("div", { class: "ttl" }, el("h2", {}, "כל מייל בזרימה"), el("p", { class: "hint", style: "margin:0" }, "[store] בנושא = שם החנות")),
+    el("div", { class: "scroll" }, el("table", {},
+      el("thead", {}, el("tr", {}, ...["מייל", "יום", "נושא", "נשלחו", "נמסרו", "נפתחו", "הקליקו", "עברו לתשלום", "ביטלו הרשמה", "חזרו"].map((h, i) => el("th", { class: i >= 3 ? "n" : "" }, h)))),
+      el("tbody", {}, ...a.steps.map((s) => { const b = s.delivered || s.sent; return el("tr", {},
+        el("td", {}, el("b", {}, `מייל ${s.step}`)), el("td", { class: "num" }, `יום ${s.day}`), el("td", { dir: "ltr", style: "text-align:start" }, s.subject),
+        el("td", { class: "n num" }, int(s.sent)), el("td", { class: "n num" }, int(s.delivered)),
+        el("td", { class: "n num" }, `${int(s.opened)} · ${emPct(s.opened, b)}`), el("td", { class: "n num" }, `${int(s.clicked)} · ${emPct(s.clicked, b)}`),
+        el("td", { class: "n num" }, int(s.converted)), el("td", { class: "n num" }, int(s.unsubscribed)), el("td", { class: "n num" }, int(s.bounced + s.spam))); })))));
+
+  const queue = el("div", { class: "card tablecard" },
+    el("div", { class: "ttl" }, el("h2", {}, "המיילים הבאים"), el("p", { class: "hint", style: "margin:0" }, a.enabled ? "מי יקבל מייל ב-24 השעות הקרובות" : "מי היה מקבל מייל ב-24 השעות הקרובות אם הזרימה הייתה פעילה")),
+    el("div", { class: "scroll" }, a.queue.length ? el("table", {},
+      el("thead", {}, el("tr", {}, el("th", {}, "חנות"), el("th", {}, "מייל"), el("th", { class: "n" }, "מתי"))),
+      el("tbody", {}, ...a.queue.map((q) => el("tr", {}, el("td", {}, q.name || short(q.shop), el("div", { class: "dom" }, short(q.shop))),
+        el("td", {}, `מייל ${q.step}`), el("td", { class: "n num" }, emWhen(q.at)))))) : el("div", { class: "empty" }, "אף חנות לא מחכה למייל עכשיו")));
+
+  const dot = (e, step) => {
+    if (!e) return el("span", { class: "em-dot", title: `מייל ${step}: לא נשלח` }, step);
+    const cls = e.bounced || e.spam ? "bounce" : e.clicked ? "click" : e.opened ? "open" : "sent";
+    const txt = { bounce: e.spam ? "סומן כספאם" : "חזר", click: "הקליק", open: "נפתח", sent: e.delivered ? "נמסר, לא נפתח" : "נשלח" }[cls];
+    return el("span", { class: "em-dot " + cls, title: `מייל ${step}: ${txt} · ${emWhen(e.sent_at)}` }, step);
+  };
+  const recipients = el("div", { class: "card tablecard" },
+    el("div", { class: "ttl" }, el("h2", {}, "למי זה הגיע"),
+      el("div", { class: "em-key", style: "margin-top:6px" },
+        el("span", {}, el("span", { class: "em-dot" }, "1"), "לא נשלח"), el("span", {}, el("span", { class: "em-dot sent" }, "1"), "נשלח"),
+        el("span", {}, el("span", { class: "em-dot open" }, "1"), "נפתח"), el("span", {}, el("span", { class: "em-dot click" }, "1"), "הקליק"),
+        el("span", {}, el("span", { class: "em-dot bounce" }, "1"), "חזר או ספאם"),
+        a.recipients_total > a.recipients.length ? el("span", {}, `מוצגות ${int(a.recipients.length)} מתוך ${int(a.recipients_total)}`) : "")),
+    el("div", { class: "scroll" }, a.recipients.length ? el("table", {},
+      el("thead", {}, el("tr", {}, ...["חנות", "כתובת", "הותקנה", "מיילים", "מצב", "מייל אחרון"].map((h) => el("th", {}, h)))),
+      el("tbody", {}, ...a.recipients.map((r) => {
+        const by = Object.fromEntries(r.emails.map((e) => [e.step, e]));
+        const st = EM_STATUS[r.status] || [r.status, ""];
+        return el("tr", {},
+          el("td", {}, el("div", { style: "font-weight:600" }, r.name || short(r.shop)), el("div", { class: "dom" }, short(r.shop))),
+          el("td", { dir: "ltr", style: "text-align:start" }, r.email || "—"),
+          el("td", { class: "num" }, emDay(r.installed_at)),
+          el("td", {}, el("span", { class: "em-dots" }, ...a.days.map((_, i) => dot(by[i + 1], i + 1)))),
+          el("td", {}, el("span", { class: "badge " + st[1] }, st[0] + (r.status === "paying" && r.plan ? ` · ${r.plan}` : ""))),
+          el("td", { class: "num" }, emWhen(r.last_sent_at)));
+      }))) : el("div", { class: "empty" }, "עוד לא נשלחו מיילים בתקופה הזו")));
+
+  const wrap = el("div", {}, head, el("div", { class: "grid g-2" }, funnel, chartCard), steps, el("div", { style: "margin-bottom:12px" }, queue), recipients);
+  requestAnimationFrame(() => emChart(a));
+  return wrap;
+}
+
+// The one-time launch email ("New update" + the 30-day Professional gift), sent 250 a day.
+function emLaunch(L) {
+  const t = L.totals, base = t.delivered || t.sent, nb = (v) => (v == null ? "—" : int(v));
+  const total = t.sent + t.remaining, done = !t.remaining;
+  const status = done ? ["נשלח לכולם", "g"] : L.gift.on ? ["נשלח עכשיו, 250 ביום", "b"] : ["המתנה כבויה, השליחה נעצרה", "r"];
+  const head = el("div", { class: "card", style: "margin-bottom:12px" },
+    el("div", { class: "em-auto-top" }, el("h2", {}, "מייל תפוצה: New Update + 30 יום Professional במתנה"), el("span", { class: "badge " + status[1] }, status[0])),
+    el("p", { class: "hint", style: "margin:6px 0 14px" },
+      `מייל חד-פעמי לחנויות שהתקינו לפני 30.11 ונמצאות בחינם או בלי תוכנית. כל חנות מקבלת לינק אישי, ורק הלינק הזה פותח את המתנה. ` +
+      `המתנה פתוחה עד ${emDay(L.gift.ends)}. ` + (done ? "" : `נשלחים ${int(L.per_day)} ביום (המגבלה של Brevo בחינם). המנה הבאה: ${emWhen(L.next_batch_at)}.`)),
+    el("div", { class: "now-list" },
+      nowKV("נשלחו", int(t.sent), `מתוך ${int(total)} · נשארו ${int(t.remaining)}`),
+      nowKV("נמסרו", nb(t.delivered), t.delivered == null ? "אין נתונים מ-Brevo" : emPct(t.delivered, t.sent) + " מהנשלחים"),
+      nowKV("אחוז פתיחה", emPct(t.opened || 0, base), `${nb(t.opened)} פתחו`),
+      nowKV("אחוז הקלקה", emPct(t.clicked || 0, base), `${nb(t.clicked)} הקליקו`),
+      nowKV("פתחו את המתנה", int(t.unlocked), `${emPct(t.unlocked, t.sent)} מהנשלחים · נכנסו מהלינק`),
+      nowKV("התחילו 30 יום חינם", int(t.started), `${emPct(t.started, t.unlocked)} ממי שפתח את המתנה`),
+      nowKV("ביטלו הרשמה", int(t.unsubscribed), emPct(t.unsubscribed, t.sent) + " מהנשלחים"),
+      nowKV("חזרו או ספאם", nb(t.bounced == null ? null : t.bounced + (t.spam || 0)), `${nb(t.bounced)} חזרו · ${nb(t.spam)} ספאם`)));
+
+  const max = Math.max(1, t.sent);
+  const fr = (lbl, v, of) => el("div", { class: "row" }, el("div", { class: "lbl" }, lbl),
+    el("div", { class: "bar" }, el("span", { style: `width:${Math.max(v ? 1.5 : 0, ((v || 0) / max) * 100)}%` })),
+    el("div", { class: "val num" }, nb(v), of != null && v != null ? el("small", {}, emPct(v, of)) : ""));
+  const funnel = el("div", { class: "card" }, el("h2", {}, "מהמייל עד ה-30 יום"), el("p", { class: "hint" }, "כל המיילים של התפוצה"),
+    el("div", { class: "funnel" }, fr("נשלחו", t.sent), fr("נמסרו", t.delivered, t.sent), fr("נפתחו", t.opened, base), fr("הקליקו", t.clicked, base),
+      fr("פתחו את המתנה", t.unlocked, t.sent), fr("התחילו 30 יום", t.started, t.unlocked)));
+  const chartCard = el("div", { class: "card" }, el("h2", {}, "לפי יום"), el("p", { class: "hint" }, "כמה נשלחו בכל יום, וכמה נפתחו, הקליקו ופתחו את המתנה"),
+    el("div", { class: "legend", id: "lnLegend" }), el("div", { class: "chart", id: "lnChart" }));
+
+  const people = el("div", { class: "card tablecard", style: "margin-bottom:12px" },
+    el("div", { class: "ttl" }, el("h2", {}, "מי נכנס מהמייל"), el("p", { class: "hint", style: "margin:0" }, "חנויות שפתחו את המתנה מהלינק, ומי מהן התחילה את ה-30 יום")),
+    el("div", { class: "scroll" }, L.people.length ? el("table", {},
+      el("thead", {}, el("tr", {}, ...["חנות", "קיבלה מייל", "פתחה את המתנה", "התחילה 30 יום", "תוכנית עכשיו"].map((h) => el("th", {}, h)))),
+      el("tbody", {}, ...L.people.map((p) => el("tr", {},
+        el("td", {}, el("div", { style: "font-weight:600" }, p.name || short(p.shop)), el("div", { class: "dom" }, short(p.shop))),
+        el("td", { class: "num" }, emWhen(p.sent_at)), el("td", { class: "num" }, emWhen(p.unlocked_at)),
+        el("td", {}, p.started_at ? el("span", { class: "badge g" }, emWhen(p.started_at)) : "—"),
+        el("td", {}, p.plan ? el("span", { class: "badge " + (p.paying ? "g" : "") }, p.plan) : "—"))))) : el("div", { class: "empty" }, "עוד אף חנות לא פתחה את המתנה")));
+
+  const foot = el("p", { class: "hint", style: "margin:0 0 18px" },
+    "\"נמסרו\", \"נפתחו\" ו\"הקליקו\" מגיעים מ-Brevo ומתעדכנים כל 10 דקות" + (L.brevo_at ? ` (עדכון אחרון ${emWhen(L.brevo_at)})` : "") + ". " +
+    "פתיחות של אפליקציית Mail באייפון יכולות להיספר גם בלי שהנמען באמת קרא. \"פתחו את המתנה\" ו\"התחילו 30 יום\" מגיעים מהאפליקציה עצמה ומדויקים.");
+  requestAnimationFrame(() => lnChart(L));
+  return el("div", { style: "margin-bottom:22px" }, head, el("div", { class: "grid g-2" }, funnel, chartCard), people, foot);
+}
+
+function lnChart(L) {
+  if (!$("lnChart")) return;
+  const map = Object.fromEntries(L.daily.map((x) => [x.date, x]));
+  const start = Date.parse(L.daily[0]?.date || new Date().toISOString().slice(0, 10));
+  const today = new Date(); const end = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  const days = []; for (let d = start; d <= Math.max(end, start + 6 * 86400000); d += 86400000) days.push(new Date(d).toISOString().slice(0, 10));
+  const C = { s1: css("--s1"), s3: css("--s3"), s4: css("--s4"), s2: css("--s2") };
+  const series = [
+    { name: "נשלחו", color: C.s1, values: days.map((d) => map[d]?.sent || 0) },
+    { name: "נפתחו", color: C.s3, values: days.map((d) => map[d]?.opened || 0) },
+    { name: "הקליקו", color: C.s4, values: days.map((d) => map[d]?.clicked || 0) },
+    { name: "פתחו מתנה", color: C.s2, values: days.map((d) => map[d]?.unlocked || 0) },
+  ];
+  legend("lnLegend", series);
+  barChart("lnChart", days.map((d) => ({ short: dLabel(d), long: dLabel(d, true) })), series, int, (v) => (Number.isInteger(v) ? int(v) : ""), { stacked: false, height: 200 });
+}
+
+function nowKV(k, v, s) { return el("div", {}, el("div", { class: "k" }, k), el("div", { class: "v num" }, v), el("div", { class: "s" }, s)); }
+
+function emChart(a) {
+  if (!$("emChart")) return;
+  const map = Object.fromEntries(a.daily.map((x) => [x.date, x]));
+  const today = new Date(); const end = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
+  const n = EM.days === "all" ? Math.max(7, a.daily.length ? Math.ceil((end - Date.parse(a.daily[0].date)) / 86400000) + 1 : 7) : Number(EM.days);
+  const days = []; for (let i = n - 1; i >= 0; i--) days.push(new Date(end - i * 86400000).toISOString().slice(0, 10));
+  const C = { s1: css("--s1"), s3: css("--s3"), s4: css("--s4") };
+  const series = [
+    { name: "נשלחו", color: C.s1, values: days.map((d) => map[d]?.sent || 0) },
+    { name: "נפתחו", color: C.s3, values: days.map((d) => map[d]?.opened || 0) },
+    { name: "הקליקו", color: C.s4, values: days.map((d) => map[d]?.clicked || 0) },
+  ];
+  legend("emLegend", series);
+  barChart("emChart", days.map((d) => ({ short: dLabel(d), long: dLabel(d, true) })), series, int, (v) => (Number.isInteger(v) ? int(v) : ""), { stacked: false, height: 200 });
+}
+
+// ---------- Overview of every email automation + the weekly and social emails ----------
+function emAnchor(id, node) { node.id = id; node.classList.add("em-sec"); return node; }
+
+function emOverview(d) {
+  const rate = (a, b) => (a == null ? "—" : emPct(a, b));
+  const cards = [];
+  if (d.launch) {
+    const t = d.launch.totals, base = t.delivered || t.sent;
+    cards.push({ id: "em-launch", title: "מייל תפוצה + 30 יום מתנה", badge: t.remaining ? ["נשלח עכשיו", "b"] : ["נשלח לכולם", "g"],
+      what: "חד-פעמי, לחנויות בחינם שהתקינו לפני 30.11", nums: [[int(t.sent), "נשלחו"], [rate(t.opened, base), "פתיחה"], [int(t.started), "התחילו 30 יום"]] });
+  }
+  for (const a of d.automations) {
+    const t = a.totals, base = t.delivered || t.sent;
+    cards.push({ id: "em-upgrade", title: "זרימת שדרוג (4 מיילים)", badge: a.enabled ? ["פעילה", "g"] : ["כבויה", "r"],
+      what: `לחנויות חדשות שלא משלמות, ביום ${a.days.join(", ")} אחרי ההתקנה`, nums: [[int(t.sent), "נשלחו"], [emPct(t.opened, base), "פתיחה"], [int(t.converted), "עברו לתשלום"]] });
+  }
+  if (d.social) {
+    const S = d.social, t = S.totals;
+    cards.push({ id: "em-social", title: "חיבור רשתות חברתיות (2 מיילים)", badge: S.enabled ? ["פעילה", "g"] : ["כבויה", "r"],
+      what: `לחנויות עם פוסטים ובלי רשת מחוברת, ימים רביעי עד ראשון, ממה שנשאר במכסה היומית`, nums: [[int(t.sent), "נשלחו"], [rate(t.opened, t.delivered || t.sent), "פתיחה"], [int(t.connected), "חיברו רשת"]] });
+  }
+  if (d.weekly) {
+    const W = d.weekly, t = W.totals;
+    cards.push({ id: "em-weekly", title: "מייל תוצאות שבועי", badge: W.enabled ? ["פעיל", "g"] : ["כבוי", "r"],
+      what: `יום שני מ-${W.hour}:00 לפי השעה של החנות (מה שלא נכנס במכסה, ביום שלישי), רק כשיש מה להראות`, nums: [[int(t.sent), "נשלחו"], [rate(t.opened, t.delivered || t.sent), "פתיחה"], [rate(t.clicked, t.delivered || t.sent), "הקלקה"]] });
+  }
+  return el("div", {},
+    el("h2", { style: "font-size:15px;margin:0 0 8px" }, `כל האוטומציות במייל (${cards.length})`),
+    el("div", { class: "em-over" }, ...cards.map((c) => el("div", { class: "card", onclick: () => document.getElementById(c.id)?.scrollIntoView({ behavior: "smooth" }) },
+      el("div", { class: "em-auto-top" }, el("h3", {}, c.title), el("span", { class: "badge " + c.badge[1] }, c.badge[0])),
+      el("div", { class: "what" }, c.what),
+      el("div", { class: "nums" }, ...c.nums.map(([v, k]) => el("div", {}, el("b", { class: "num" }, v), el("span", {}, k))))))));
+}
+
+const emNb = (v) => (v == null ? "—" : int(v));
+
+function emMiniChart(chartId, legendId, daily) {
+  if (!$(chartId)) return;
+  const map = Object.fromEntries(daily.map((x) => [x.date, x]));
+  const today = new Date(); const end = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
+  const n = EM.days === "all" ? Math.max(7, daily.length ? Math.ceil((end - Date.parse(daily[0].date)) / 86400000) + 1 : 7) : Number(EM.days);
+  const days = []; for (let i = n - 1; i >= 0; i--) days.push(new Date(end - i * 86400000).toISOString().slice(0, 10));
+  const series = [
+    { name: "נשלחו", color: css("--s1"), values: days.map((d) => map[d]?.sent || 0) },
+    { name: "נפתחו", color: css("--s3"), values: days.map((d) => map[d]?.opened || 0) },
+    { name: "הקליקו", color: css("--s4"), values: days.map((d) => map[d]?.clicked || 0) },
+  ];
+  legend(legendId, series);
+  barChart(chartId, days.map((d) => ({ short: dLabel(d), long: dLabel(d, true) })), series, int, (v) => (Number.isInteger(v) ? int(v) : ""), { stacked: false, height: 200 });
+}
+
+function emFunnel(title, hint, t, extra) {
+  const base = t.delivered || t.sent, max = Math.max(1, t.sent);
+  const row = (lbl, v, of) => el("div", { class: "row" }, el("div", { class: "lbl" }, lbl),
+    el("div", { class: "bar" }, el("span", { style: `width:${Math.max(v ? 1.5 : 0, ((v || 0) / max) * 100)}%` })),
+    el("div", { class: "val num" }, emNb(v), of != null && v != null ? el("small", {}, emPct(v, of)) : ""));
+  return el("div", { class: "card" }, el("h2", {}, title), el("p", { class: "hint" }, hint),
+    el("div", { class: "funnel" }, row("נשלחו", t.sent), row("נמסרו", t.delivered, t.sent), row("נפתחו", t.opened, base), row("הקליקו", t.clicked, base), ...(extra || []).map(([l, v, of]) => row(l, v, of))));
+}
+
+const SOC_STATUS = { in_flow: ["מחכה למייל 2", "b"], finished: ["קיבלה את 2 המיילים", ""], connected: ["חיברה רשת", "g"], unsubscribed: ["ביטלה הרשמה", "r"], uninstalled: ["הסירה את האפליקציה", ""] };
+const NET_NAME = { linkedin: "LinkedIn", x: "X", twitter: "X", facebook: "Facebook", instagram: "Instagram", threads: "Threads", pinterest: "Pinterest" };
+
+function emSocial(S) {
+  const t = S.totals, base = t.delivered || t.sent;
+  const status = !S.enabled ? ["כבויה: לא נשלח כלום", "r"] : S.only_shops.length ? [`פעילה רק לחנויות בדיקה (${S.only_shops.length})`, "b"] : ["פעילה", "g"];
+  const head = el("div", { class: "card", style: "margin-bottom:12px" },
+    el("div", { class: "em-auto-top" }, el("h2", {}, "חיבור רשתות חברתיות: 2 מיילים לחנויות שלא חיברו רשת"), el("span", { class: "badge " + status[1] }, status[0])),
+    el("p", { class: "hint", style: "margin:6px 0 14px" },
+      `נשלחת לחנויות פעילות שהאייג'נט כבר פרסם להן פוסט ועוד לא חיברו אף רשת חברתית. מייל 1 יוצא ${S.first_after_days} ימים אחרי הפוסט הראשון, ומייל 2 (תזכורת אחרונה) ${S.reminder_after_days} ימים אחריו. ` +
+      `נעצרת מיד כשהחנות מחברת רשת או מבטלת הרשמה. נשלחים רק בימים רביעי עד ראשון (שני ושלישי שמורים למייל השבועי), בין ${S.hours[0]}:00 ל-${S.hours[1]}:00 לפי השעה של החנות, עד ${S.per_run} בשעה, ורק ממה שנשאר במכסה היומית של Brevo (300 ביום) מעל 80 שנשמרים למיילים של המערכת.`),
+    el("div", { class: "now-list" },
+      nowKV("חנויות שקיבלו מייל", int(t.reached), `${int(S.recipients_total)} ברשימה למטה`),
+      nowKV("מיילים שנשלחו", int(t.sent), `מייל 1: ${int(S.steps[0].sent)} · מייל 2: ${int(S.steps[1].sent)}`),
+      nowKV("אחוז פתיחה", t.opened == null ? "—" : emPct(t.opened, base), `${emNb(t.opened)} מתוך ${emNb(base)}`),
+      nowKV("אחוז הקלקה", t.clicked == null ? "—" : emPct(t.clicked, base), `${emNb(t.clicked)} הקליקו`),
+      nowKV("חיברו רשת אחרי המייל", int(t.connected), `${emPct(t.connected, t.reached)} מהחנויות שקיבלו`),
+      nowKV("ביטלו הרשמה", int(t.unsubscribed), emPct(t.unsubscribed, t.reached) + " מהחנויות"),
+      nowKV("חזרו או ספאם", t.bounced == null ? "—" : int(t.bounced + (t.spam || 0)), `${emNb(t.bounced)} חזרו · ${emNb(t.spam)} ספאם`),
+      nowKV("מחכות למייל עכשיו", int(S.due_now), S.enabled ? "יוצאות בימים רביעי עד ראשון, לפי המכסה" : "יישלחו כשהאוטומציה תופעל")));
+
+  const steps = el("div", { class: "card tablecard", style: "margin-bottom:12px" },
+    el("div", { class: "ttl" }, el("h2", {}, "כל מייל בסדרה"), el("p", { class: "hint", style: "margin:0" }, "N בנושא = מספר הפוסטים של החנות")),
+    el("div", { class: "scroll" }, el("table", {},
+      el("thead", {}, el("tr", {}, ...["מייל", "מתי", "נושא", "נשלחו", "נמסרו", "נפתחו", "הקליקו", "חזרו"].map((h, i) => el("th", { class: i >= 3 ? "n" : "" }, h)))),
+      el("tbody", {}, ...S.steps.map((s) => { const b = s.delivered || s.sent; return el("tr", {},
+        el("td", {}, el("b", {}, `מייל ${s.step}`)), el("td", {}, s.step === 1 ? `${s.when} ימים אחרי הפוסט הראשון` : `${s.when} ימים אחרי מייל 1`),
+        el("td", { dir: "ltr", style: "text-align:start" }, s.subject),
+        el("td", { class: "n num" }, int(s.sent)), el("td", { class: "n num" }, emNb(s.delivered)),
+        el("td", { class: "n num" }, s.opened == null ? "—" : `${int(s.opened)} · ${emPct(s.opened, b)}`),
+        el("td", { class: "n num" }, s.clicked == null ? "—" : `${int(s.clicked)} · ${emPct(s.clicked, b)}`),
+        el("td", { class: "n num" }, s.bounced == null ? "—" : int(s.bounced + (s.spam || 0)))); })))));
+
+  const queue = el("div", { class: "card tablecard" },
+    el("div", { class: "ttl" }, el("h2", {}, "מחכות למייל"), el("p", { class: "hint", style: "margin:0" }, `${int(S.due_now)} חנויות שהמייל שלהן כבר הגיע לזמנו` + (S.due_now > S.queue.length ? ` (מוצגות ${int(S.queue.length)})` : ""))),
+    el("div", { class: "scroll" }, S.queue.length ? el("table", {},
+      el("thead", {}, el("tr", {}, el("th", {}, "חנות"), el("th", {}, "מייל"))),
+      el("tbody", {}, ...S.queue.map((q) => el("tr", {}, el("td", {}, q.name || short(q.shop), el("div", { class: "dom" }, short(q.shop))), el("td", {}, `מייל ${q.step}`))))) : el("div", { class: "empty" }, "אף חנות לא מחכה למייל עכשיו")));
+
+  const people = el("div", { class: "card tablecard" },
+    el("div", { class: "ttl" }, el("h2", {}, "למי זה הגיע"), S.recipients_total > S.recipients.length ? el("p", { class: "hint", style: "margin:0" }, `מוצגות ${int(S.recipients.length)} מתוך ${int(S.recipients_total)}`) : ""),
+    el("div", { class: "scroll" }, S.recipients.length ? el("table", {},
+      el("thead", {}, el("tr", {}, ...["חנות", "כתובת", "מייל 1", "מייל 2", "מצב"].map((h) => el("th", {}, h)))),
+      el("tbody", {}, ...S.recipients.map((r) => { const st = SOC_STATUS[r.status] || [r.status, ""]; return el("tr", {},
+        el("td", {}, el("div", { style: "font-weight:600" }, r.name || short(r.shop)), el("div", { class: "dom" }, short(r.shop))),
+        el("td", { dir: "ltr", style: "text-align:start" }, r.email || "—"),
+        el("td", { class: "num" }, emWhen(r.step1_at)), el("td", { class: "num" }, r.step2_at ? emWhen(r.step2_at) : "—"),
+        el("td", {}, el("span", { class: "badge " + st[1] }, st[0] + (r.connected.length ? ` · ${r.connected.map((n) => NET_NAME[n] || n).join(", ")}` : "")))); }))) : el("div", { class: "empty" }, "עוד לא נשלחו מיילים בתקופה הזו")));
+
+  requestAnimationFrame(() => emMiniChart("socChart", "socLegend", S.daily));
+  return el("div", { style: "margin-bottom:22px" }, head,
+    el("div", { class: "grid g-2" }, emFunnel("מה קרה למיילים", "2 המיילים יחד, בתקופה שנבחרה", t, [["חיברו רשת", t.connected, t.reached]]),
+      el("div", { class: "card" }, el("h2", {}, "לפי יום"), el("p", { class: "hint" }, "מיילים שנשלחו בכל יום, וכמה מהם נפתחו והקליקו"), el("div", { class: "legend", id: "socLegend" }), el("div", { class: "chart", id: "socChart" }))),
+    steps, el("div", { class: "grid g-2" }, queue, people),
+    el("p", { class: "hint", style: "margin:0" }, "\"נמסרו\", \"נפתחו\" ו\"הקליקו\" מגיעים מ-Brevo לפי המייל (לא לפי חנות) ומתעדכנים כל 10 דקות" + (S.brevo_at ? ` (עדכון אחרון ${emWhen(S.brevo_at)})` : "") + ". \"חיברו רשת\" נספר כשהחנות חיברה רשת אחרי המייל הראשון שקיבלה."));
+}
+
+function emWeekly(W) {
+  const t = W.totals, base = t.delivered || t.sent;
+  const status = !W.enabled ? ["כבוי: לא נשלח כלום", "r"] : W.only_shops.length ? [`פעיל רק לחנויות בדיקה (${W.only_shops.length})`, "b"] : ["פעיל", "g"];
+  const head = el("div", { class: "card", style: "margin-bottom:12px" },
+    el("div", { class: "em-auto-top" }, el("h2", {}, "מייל תוצאות שבועי"), el("span", { class: "badge " + status[1] }, status[0])),
+    el("p", { class: "hint", style: "margin:6px 0 14px" },
+      `נשלח ביום שני מ-${W.hour}:00 לפי השעה של כל חנות, לחנויות פעילות עם תוכנית שיש להן את האפליקציה לפחות שבוע. ` +
+      "Brevo בחינם שולח עד 300 מיילים ביום, ותמיד נשארים 50 למיילים של המערכת. חנויות שלא נכנסו במכסה של יום שני מקבלות את המייל ביום שלישי. " +
+      "מראה רק נתונים חיוביים ואמיתיים (פוסטים שעלו, צפיות, פוסטים ששופרו), עם כותרת אחרת כל שבוע. חנות שאין לה מה להראות באותו שבוע לא מקבלת מייל."),
+    el("div", { class: "now-list" },
+      nowKV("השליחה הבאה", "יום שני " + emDay(W.next_monday + " 00:00:00").replace(/\.\d\d$/, ""), `${int(W.eligible)} חנויות עומדות בתנאים`),
+      nowKV("מיילים שנשלחו", int(t.sent), t.failed ? `${int(t.failed)} נכשלו בשליחה` : `${int(t.reached)} חנויות`),
+      nowKV("אחוז פתיחה", t.opened == null ? "—" : emPct(t.opened, base), `${emNb(t.opened)} מתוך ${emNb(base)}`),
+      nowKV("אחוז הקלקה", t.clicked == null ? "—" : emPct(t.clicked, base), `${emNb(t.clicked)} הקליקו`),
+      nowKV("ביטלו הרשמה", int(t.unsubscribed), emPct(t.unsubscribed, t.reached) + " מהחנויות"),
+      nowKV("חזרו או ספאם", t.bounced == null ? "—" : int(t.bounced + (t.spam || 0)), `${emNb(t.bounced)} חזרו · ${emNb(t.spam)} ספאם`)));
+
+  const weeks = el("div", { class: "card tablecard" },
+    el("div", { class: "ttl" }, el("h2", {}, "לפי שבוע")),
+    el("div", { class: "scroll" }, W.weeks.length ? el("table", {},
+      el("thead", {}, el("tr", {}, el("th", {}, "שבוע"), el("th", { class: "n" }, "נשלחו"), el("th", { class: "n" }, "נכשלו"))),
+      el("tbody", {}, ...W.weeks.map((w) => el("tr", {}, el("td", { class: "num" }, emDay(w.first_sent_at)), el("td", { class: "n num" }, int(w.sent)),
+        el("td", { class: "n num" }, w.failed ? el("span", { class: "badge r" }, int(w.failed)) : "0"))))) : el("div", { class: "empty" }, `עוד לא נשלח. השליחה הראשונה: יום שני ${emDay(W.next_monday + " 00:00:00")}`)));
+
+  const people = el("div", { class: "card tablecard" },
+    el("div", { class: "ttl" }, el("h2", {}, "המיילים האחרונים"), W.recipients_total > W.recipients.length ? el("p", { class: "hint", style: "margin:0" }, `מוצגים ${int(W.recipients.length)} מתוך ${int(W.recipients_total)}`) : ""),
+    el("div", { class: "scroll" }, W.recipients.length ? el("table", {},
+      el("thead", {}, el("tr", {}, ...["חנות", "נושא", "נשלח", "מצב"].map((h) => el("th", {}, h)))),
+      el("tbody", {}, ...W.recipients.map((r) => el("tr", {},
+        el("td", {}, el("div", { style: "font-weight:600" }, r.name || short(r.shop)), el("div", { class: "dom" }, short(r.shop))),
+        el("td", { dir: "ltr", style: "text-align:start" }, r.subject || "—"), el("td", { class: "num" }, emWhen(r.sent_at)),
+        el("td", {}, r.ok ? el("span", { class: "badge g" }, "נשלח") : el("span", { class: "badge r", title: r.error || "" }, "נכשל")))))) : el("div", { class: "empty" }, "עוד לא נשלחו מיילים בתקופה הזו")));
+
+  requestAnimationFrame(() => emMiniChart("wkChart", "wkLegend", W.daily));
+  return el("div", { style: "margin-bottom:22px" }, head,
+    el("div", { class: "grid g-2" }, emFunnel("מה קרה למיילים", "כל המיילים השבועיים בתקופה שנבחרה", t),
+      el("div", { class: "card" }, el("h2", {}, "לפי יום"), el("p", { class: "hint" }, "מיילים שנשלחו בכל יום, וכמה מהם נפתחו והקליקו"), el("div", { class: "legend", id: "wkLegend" }), el("div", { class: "chart", id: "wkChart" }))),
+    el("div", { class: "grid g-2" }, weeks, people),
+    el("p", { class: "hint", style: "margin:0" }, "\"נמסרו\", \"נפתחו\" ו\"הקליקו\" מגיעים מ-Brevo ומתעדכנים כל 10 דקות" + (W.brevo_at ? ` (עדכון אחרון ${emWhen(W.brevo_at)})` : "") + ". רישום המיילים השבועיים התחיל ב-4.12.2026, לפני השליחה הראשונה."));
+}
+
+window.EmailsUI = { open: emOpen };
+if (new URLSearchParams(location.search).get("tab") === "emails") emOpen();
+
+</script>
+</body>
+</html>
