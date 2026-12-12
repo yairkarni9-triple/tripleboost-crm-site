@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>רימון | חוויית משתמש באתר</title>
+<meta property="og:title" content="רימון | חוויית משתמש באתר">
+<meta property="og:description" content="מה המבקרים עושים בכל עמוד: זמן, גלילה, לחיצות, שאלון — TripleBoost">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap">
+<style>
+:root {
+  --bg: #f6f8fc; --surface: #ffffff; --surface-2: #f1f3f4; --fg: #202124; --muted: #5f6368; --line: #e0e3e7;
+  --accent: #1a73e8; --accent-2: #4285f4; --accent-soft: #e8f0fe; --accent-ink: #1967d2;
+  --good: #188038; --good-soft: #e6f4ea; --warn: #e37400; --warn-soft: #fef7e0; --red: #d93025; --red-soft: #fce8e6;
+  --bar: #aecbfa; --teal: #12b5cb;
+  --shadow: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+  --f: "Heebo", "Roboto", Arial, system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f); font-size: 14px; line-height: 1.5; }
+h1, h2, h3 { margin: 0; line-height: 1.3; font-weight: 500; }
+h1 { font-size: 22px; font-weight: 400; color: var(--fg); }
+h2 { font-size: 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+h2 small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+h3 { font-size: 14px; font-weight: 500; color: var(--fg); }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+section { display: flex; flex-direction: column; gap: 12px; }
+[hidden] { display: none !important; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* app bar */
+.appbar { position: sticky; top: 0; z-index: 5; height: 64px; background: var(--surface); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px; }
+.appbar .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.appbar .client { height: 30px; width: auto; }
+.appbar .sep { width: 1px; height: 28px; background: var(--line); }
+.appbar .prop { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.appbar .prop b { font-size: 16px; font-weight: 500; white-space: nowrap; }
+.appbar .prop span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.appbar .tb { height: 22px; width: auto; opacity: .9; }
+.meta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.live { display: inline-flex; align-items: center; gap: 6px; color: var(--good); font-weight: 500; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(24,128,56,.45); } 70% { box-shadow: 0 0 0 7px rgba(24,128,56,0); } 100% { box-shadow: 0 0 0 0 rgba(24,128,56,0); } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+
+/* layout: side nav (GA reports menu) + main */
+.layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: calc(100vh - 64px); }
+.side { background: var(--surface); border-inline-end: 1px solid var(--line); padding: 14px 0 24px; position: sticky; top: 64px; height: calc(100vh - 64px); overflow-y: auto; }
+.side-t { font-size: 11.5px; font-weight: 500; color: var(--muted); letter-spacing: .02em; padding: 6px 24px 8px; }
+.pages-nav { display: flex; flex-direction: column; gap: 2px; padding-inline-end: 12px; }
+.pages-nav button { font: inherit; font-size: 14px; cursor: pointer; background: none; border: 0; color: var(--fg); text-align: start; padding: 8px 24px; border-radius: 0 99px 99px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pages-nav button:hover { background: var(--surface-2); }
+.pages-nav button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
+.pages-nav button small { font-size: 12px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.pages-nav button[aria-selected="true"] small { color: var(--accent-ink); }
+.wrap { padding: 20px 24px 48px; max-width: 1240px; width: 100%; display: flex; flex-direction: column; gap: 24px; }
+.head-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* date range = GA segmented control */
+.tabs { display: inline-flex; border: 1px solid #dadce0; border-radius: 6px; overflow: hidden; background: var(--surface); }
+.tabs button { font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; padding: 6px 14px; border: 0; border-inline-start: 1px solid #dadce0; background: transparent; color: var(--muted); }
+.tabs button:first-child { border-inline-start: 0; }
+.tabs button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+
+/* KPI strip: one card, metric cells like GA "Reports snapshot" */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; }
+.kpi { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 2px; min-width: 0; border-top: 3px solid transparent; border-inline-start: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.kpi:nth-child(4n+1) { border-inline-start: 0; }
+.kpi:nth-child(n+5) { border-bottom: 0; }
+.kpi .l { font-size: 12.5px; color: var(--muted); }
+.kpi .v { font-size: 28px; font-weight: 400; color: var(--fg); }
+.kpi .s { font-size: 12px; color: var(--muted); }
+.kpi.hero { border-top-color: var(--accent); background: linear-gradient(180deg, #f8fbff, #fff); }
+.kpi.hero .v { color: var(--accent); }
+
+.card { background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.note { font-size: 12.5px; color: var(--muted); }
+.empty { color: var(--muted); font-size: 13px; padding: 14px 0; text-align: center; }
+
+/* horizontal bars (GA blue) */
+.brow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(48px, 110px) auto; gap: 12px; align-items: center; font-size: 13.5px; }
+.brow .lbl { overflow-wrap: anywhere; line-height: 1.35; }
+.brow .track { height: 14px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+.brow .fill { height: 100%; background: var(--bar); border-radius: 2px; min-width: 2px; }
+.brow.hot .fill, .brow .fill { background: var(--accent); }
+.brow .val { text-align: end; color: var(--muted); font-size: 12.5px; }
+.brow .val b { color: var(--fg); font-weight: 500; font-size: 13.5px; }
+
+/* period line */
+.period { font-size: 13px; color: var(--muted); margin-top: -12px; }
+.period b { color: var(--fg); font-weight: 500; }
+.period .warn { color: var(--warn); }
+
+/* top summary: exposure / conversions / leads */
+.sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.scard { background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; border-top: 4px solid var(--accent); }
+.scard.c2 { border-top-color: #f9ab00; } .scard.c3 { border-top-color: var(--good); }
+.scard .l { font-size: 14px; font-weight: 500; color: var(--fg); }
+.scard .d { font-size: 12px; color: var(--muted); }
+.scard .v { font-size: 40px; font-weight: 400; line-height: 1.15; margin: 6px 0 2px; }
+.scard.c3 .v { color: var(--good); }
+.scard .s { font-size: 12.5px; color: var(--muted); }
+.scard h4 { margin: 12px 0 4px; font-size: 12px; font-weight: 500; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+.srow { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 3px 0; }
+.srow span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.srow b { font-weight: 500; white-space: nowrap; }
+.srow b small { color: var(--muted); font-weight: 400; margin-inline-start: 6px; }
+
+/* journey through the page */
+.journey { display: flex; flex-direction: column; }
+.jrow { display: grid; grid-template-columns: 30px minmax(0, 1fr) 120px 96px 74px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.jrow:last-child { border-bottom: 0; }
+.jrow .i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 500; }
+.jrow .nm { font-weight: 500; min-width: 0; }
+.jrow .nm .track { margin-top: 6px; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.jrow .nm .fill { height: 100%; background: var(--accent); border-radius: 3px; }
+.jrow .c { text-align: end; font-size: 12px; color: var(--muted); }
+.jrow .c b { display: block; font-size: 15px; font-weight: 500; color: var(--fg); }
+.jhead { font-size: 12px; color: var(--muted); padding: 0 0 8px; }
+.jhead .c { font-size: 12px; }
+
+/* funnel (GA funnel exploration look) */
+.fstep { display: grid; grid-template-columns: 150px minmax(60px, 1fr) auto; gap: 12px; align-items: center; font-size: 13.5px; }
+.fstep .track { height: 24px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.fstep .fill { height: 100%; border-radius: 2px; background: var(--accent); min-width: 3px; }
+.fstep.done .fill { background: var(--good); }
+.fstep .val { font-weight: 500; text-align: end; }
+.fstep .val small { color: var(--muted); font-weight: 400; margin-inline-start: 6px; }
+.drop { font-size: 12px; color: var(--red); padding-inline-start: 162px; margin-top: -4px; }
+
+/* tables (GA report table) */
+.tbl { overflow-x: auto; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 10px 14px; text-align: start; white-space: nowrap; }
+thead th { font-size: 12px; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); background: #fafbfc; }
+tbody td { border-bottom: 1px solid #eef0f2; }
+tbody tr:last-child td { border-bottom: 0; }
+td.n, th.n { text-align: end; font-variant-numeric: tabular-nums; }
+td.n span { direction: ltr; unicode-bidi: isolate; }
+td.txt { white-space: normal; min-width: 200px; }
+tbody tr.click { cursor: pointer; }
+tbody tr.click:hover td { background: #f8f9fa; }
+tbody tr.click td:first-child b { color: var(--accent-ink); font-weight: 500; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+.tag.good { background: var(--good-soft); color: var(--good); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.red { background: var(--red-soft); color: var(--red); }
+.path { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+.path i { color: var(--muted); font-style: normal; }
+
+.track, .fill { display: block; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* visit dialog */
+dialog { background: var(--surface); color: var(--fg); border: 0; border-radius: 12px; box-shadow: 0 4px 8px 3px rgba(60,64,67,.15), 0 1px 3px rgba(60,64,67,.3); padding: 0; width: min(640px, 94vw); max-height: 86vh; }
+dialog::backdrop { background: rgba(32,33,36,.45); }
+.dlg-h { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); }
+.dlg-h button { font: inherit; font-weight: 500; background: none; color: var(--accent); border: 0; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+.dlg-h button:hover { background: var(--accent-soft); }
+.tl { list-style: none; margin: 0; padding: 8px 20px 20px; display: flex; flex-direction: column; }
+.tl li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eef0f2; font-size: 13.5px; }
+.tl li .t { color: var(--muted); font-size: 12px; direction: ltr; text-align: end; }
+.tl li.pg { font-weight: 500; color: var(--accent-ink); }
+.tl li.ok { color: var(--good); font-weight: 500; }
+.tl li.bad { color: var(--warn); }
+
+.state { background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); padding: 26px; text-align: center; color: var(--muted); }
+footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; height: auto; padding: 0; border-inline-end: 0; border-bottom: 1px solid var(--line); }
+  .side-t { display: none; }
+  .pages-nav { flex-direction: row; overflow-x: auto; padding: 0 8px; scrollbar-width: none; }
+  .pages-nav button { border-radius: 0; padding: 12px 14px; white-space: nowrap; border-bottom: 3px solid transparent; flex-direction: column; gap: 0; }
+  .pages-nav button[aria-selected="true"] { background: none; border-bottom-color: var(--accent); }
+}
+@media (max-width: 760px) {
+  .appbar { padding: 0 12px; } .appbar .tb, .appbar .sep { display: none; }
+  .wrap { padding: 16px 12px 40px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(4n+1) { border-inline-start: 1px solid var(--line); } .kpi:nth-child(2n+1) { border-inline-start: 0; }
+  .kpi:nth-child(n+5) { border-bottom: 1px solid var(--line); } .kpi:nth-child(n+7) { border-bottom: 0; }
+  .split, .sum { grid-template-columns: minmax(0, 1fr); }
+  .brow { grid-template-columns: minmax(0, 1fr) 64px auto; font-size: 13px; }
+  .fstep { grid-template-columns: 120px minmax(0, 1fr) auto; font-size: 13px; }
+  .drop { padding-inline-start: 132px; }
+  .jrow { grid-template-columns: 28px minmax(0, 1fr) 76px 64px; }
+  .jrow .c.hide-m { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="brand">
+    <img class="client" src="rimon-logo-dark.svg" alt="רימון סוכנויות">
+    <span class="sep"></span>
+    <div class="prop"><b>חוויית משתמש באתר</b><span>rimon1.co.il</span></div>
+  </div>
+  <div class="meta"><span class="live"><span class="dot"></span>בזמן אמת</span><span id="updated"></span><img class="tb" src="/logo.png" alt="TripleBoost"></div>
+</header>
+<div class="layout">
+  <aside class="side"><div class="side-t">עמודי האתר</div><nav class="pages-nav" id="pages" role="tablist" aria-label="עמודים"></nav></aside>
+  <main class="wrap">
+  <div class="head-row">
+    <h1 id="page-title">כל האתר</h1>
+    <div class="tabs" id="range" role="group" aria-label="טווח תאריכים">
+      <button data-p="today">היום</button><button data-p="yesterday">אתמול</button><button data-p="last_7d">7 ימים</button><button data-p="last_30d">30 יום</button><button data-p="maximum">מההתחלה</button>
+    </div>
+  </div>
+  <div class="period" id="period"></div>
+
+  <div id="state" class="state">טוען נתונים…</div>
+
+  <div id="content" hidden style="display:flex;flex-direction:column;gap:26px">
+    <section>
+      <div class="sum" id="sum"></div>
+    </section>
+
+    <section>
+      <h2>חוויית המשתמש <small>זמן, גלילה ומעורבות בתקופה שנבחרה</small></h2>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section id="sec-pages">
+      <h2>כל העמודים <small>לחיצה על שורה פותחת את העמוד</small></h2>
+      <div class="tbl"><table>
+        <thead><tr><th>עמוד</th><th class="n">צפיות</th><th class="n">זמן ממוצע</th><th class="n">גלילה ממוצעת</th><th class="n">הגיעו לסוף</th><th class="n">נטישה מיידית</th><th class="n">יצאו מהאתר</th><th class="n">התחילו שאלון</th><th class="n">שלחו שאלון</th></tr></thead>
+        <tbody id="pages-body"></tbody>
+      </table></div>
+    </section>
+
+    <section id="sec-journey">
+      <h2>המסע בעמוד <small>כל אזור בעמוד מלמעלה למטה: כמה מהצופים הגיעו אליו, כמה זמן נשארו בו וכמה לחצו בו</small></h2>
+      <div class="card"><div class="journey" id="journey"></div></div>
+    </section>
+
+    <section>
+      <h2>השאלון <small>איפה ממלאים ואיפה עוזבים</small></h2>
+      <div class="split">
+        <div class="card"><h3>משפך השאלון</h3><div id="funnel" style="display:flex;flex-direction:column;gap:10px"></div></div>
+        <div class="card"><h3>מה עונים</h3><div id="answers" style="display:flex;flex-direction:column;gap:14px"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>על מה לוחצים</h2>
+      <div class="split">
+        <div class="card"><h3>סוגי לחיצות</h3><div id="kinds" style="display:flex;flex-direction:column;gap:8px"></div></div>
+        <div class="card"><h3>סימני תסכול</h3><div id="frustration"></div></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>על מה לחצו</th><th>סוג</th><th>עמוד</th><th>אזור</th><th class="n">לחיצות</th><th class="n">מבקרים</th></tr></thead>
+        <tbody id="clicks-body"></tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>כמה זמן ועד לאן</h2>
+      <div class="split">
+        <div class="card"><h3>עומק גלילה</h3><div id="scroll" style="display:flex;flex-direction:column;gap:8px"></div></div>
+        <div class="card"><h3>זמן בעמוד</h3><div id="time" style="display:flex;flex-direction:column;gap:8px"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>מאיפה הגיעו ולאן המשיכו</h2>
+      <div class="split">
+        <div class="card"><h3>מקורות תנועה</h3><div id="sources" style="display:flex;flex-direction:column;gap:8px"></div><div id="campaigns"></div></div>
+        <div class="card"><h3>מעברים בין עמודים</h3><div id="flows" style="display:flex;flex-direction:column;gap:8px"></div></div>
+      </div>
+      <div class="split">
+        <div class="card"><h3>מכשירים</h3><div id="devices" style="display:flex;flex-direction:column;gap:8px"></div></div>
+        <div class="card"><h3>שעות ביום</h3><div class="chart" id="hours"></div></div>
+      </div>
+      <div class="card"><h3>צפיות לפי יום</h3><div class="chart" id="days"></div></div>
+    </section>
+
+    <section>
+      <h2>ביקורים אחרונים <small>לחיצה על ביקור מציגה את כל מה שהמבקר עשה, צעד אחר צעד</small></h2>
+      <div class="tbl"><table>
+        <thead><tr><th>מתי</th><th>מקור</th><th>מכשיר</th><th>מסלול באתר</th><th class="n">זמן באתר</th><th>שאלון</th></tr></thead>
+        <tbody id="recent-body"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <footer><span>TripleBoost · נתונים אנונימיים, ללא פרטים אישיים</span><span>מתעדכן אוטומטית כל דקה</span></footer>
+  </main>
+</div>
+
+<dialog id="dlg"><div class="dlg-h"><h3 id="dlg-t">ביקור</h3><button id="dlg-x">סגירה</button></div><ol class="tl" id="tl"></ol></dialog>
+
+<script>
+const EP = "https://bbupowzicprgtfltyepd.supabase.co/functions/v1/eventLive?s=rimon";
+const PAGES = [
+  ["", "כל האתר", ""], ["home", "צבא וביטחון", "דף הבית"], ["hls", "ביטחון המולדת", ""], ["commercial", "פתרונות מסחריים", ""],
+  ["agencies", "רימון סוכנויות", ""], ["product", "דפי מוצר", "סוכנויות"], ["about", "אודות", ""], ["contact", "צור קשר", ""],
+];
+const PG_NAME = { home: "צבא וביטחון (דף הבית)", hls: "ביטחון המולדת", commercial: "פתרונות מסחריים", agencies: "רימון סוכנויות", product: "דפי מוצר", about: "אודות", contact: "צור קשר", other: "עמוד אחר", entry: "כניסה לאתר", exit: "יציאה מהאתר" };
+const SEC_NAME = { top: "פתיחה (באנר ראשי)", projects: "פרויקטים", capabilities: "יכולות", process: "תהליך העבודה", faq: "שאלות נפוצות", lead: "שאלון התאמה", catalog: "קטלוג המוצרים", header: "תפריט עליון", footer: "פוטר" };
+const KIND = { cta: "כפתור לתיאום שיחה", phone: "טלפון", email: "אימייל", whatsapp: "וואטסאפ", popup: "פתיחת פרטי מערכת", faq: "שאלה נפוצה", filter: "סינון בקטלוג", product: "מוצר בקטלוג", nav: "תפריט", footer: "פוטר", anchor: "קישור בתוך העמוד", internal: "מעבר לעמוד אחר", external: "קישור חיצוני", button: "כפתור", search: "חיפוש באתר", link: "קישור" };
+const Q_NAME = { solution: "איזה פתרון", environment: "סביבת עבודה", units: "כמה יחידות", timeline: "מתי נדרש", segment: "תחום",  name: "שם מלא", org: "ארגון / יחידה", phone: "טלפון", email: "אימייל", privacy: "אישור פרטיות", message: "הודעה", company: "חברה" };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fmt = (n) => Number(n || 0).toLocaleString("he-IL");
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const N = (x) => `<span class="num">${x}</span>`;
+const dur = (s) => { s = Math.round(Number(s) || 0); if (s < 60) return `${N(s)} שנ׳`; const m = Math.floor(s / 60), r = s % 60; return r ? `${N(m + ":" + String(r).padStart(2, "0"))} דק׳` : `${N(m)} דק׳`; };
+const secName = (s) => SEC_NAME[s] || s || "—";
+const pgName = (p) => PG_NAME[p] || p || "—";
+
+const qs = new URLSearchParams(location.search);
+let preset = qs.get("p") || "last_7d", page = qs.get("pg") || "", data = null, timer = null;
+
+function bars(el, rows, opts = {}) {
+  const max = Math.max(1, ...rows.map((r) => r.v));
+  el.innerHTML = rows.length ? rows.map((r, i) => `<div class="brow ${i === 0 && opts.hot !== false ? "hot" : ""}">
+      <span class="lbl" title="${esc(r.l)}">${esc(r.l)}</span><span class="track"><span class="fill" style="width:${(r.v / max) * 100}%"></span></span>
+      <span class="val"><b>${N(fmt(r.v))}</b>${r.s ? " · " + r.s : ""}</span></div>`).join("") : `<div class="empty">אין עדיין נתונים</div>`;
+}
+
+const dfmt = (x) => new Date(x).toLocaleDateString("he-IL", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Asia/Jerusalem" });
+const tfmt = (x) => new Date(x).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jerusalem" });
+const PRESET_NAME = { today: "היום", yesterday: "אתמול", last_7d: "7 הימים האחרונים", last_30d: "30 הימים האחרונים", maximum: "מתחילת המעקב" };
+function renderPeriod(d) {
+  const first = d.summary && d.summary.first_event, from = new Date(d.from), to = new Date(Math.min(Date.now(), new Date(d.to || Date.now()).getTime() - 60000));
+  let html = `התקופה: <b>${PRESET_NAME[d.preset] || ""}</b> · ${dfmt(from) !== dfmt(to) ? `מ-${N(dfmt(from))} עד ${N(dfmt(to))}` : N(dfmt(from))}`;
+  if (first && new Date(first) > from) html += ` · <span class="warn">המעקב באתר התחיל ב-${N(dfmt(first))} בשעה ${N(tfmt(first))}, אין נתונים לפני כן</span>`;
+  $("period").innerHTML = html;
+}
+const SUM_KIND = { form_start: "התחלת שאלון", cta: "כפתור לתיאום שיחה", phone: "לחיצה על טלפון", email: "לחיצה על אימייל", whatsapp: "וואטסאפ" };
+function srows(rows, total, name) {
+  return rows.length ? rows.slice(0, 6).map((r) => `<div class="srow"><span>${esc(name(r.name))}</span><b>${N(fmt(r.n))}<small>${N(pct(r.n, total) + "%")}</small></b></div>`).join("") : `<div class="srow"><span class="note">אין עדיין</span></div>`;
+}
+function renderSummary(s) {
+  if (!s) { $("sum").innerHTML = ""; return; }
+  const e = s.exposure, c = s.conversions, l = s.leads;
+  $("sum").innerHTML = `
+    <div class="scard"><span class="l">חשיפה</span><span class="d">צפיות בעמודי האתר</span><span class="v">${N(fmt(e.views))}</span>
+      <span class="s">${N(fmt(e.visitors))} מבקרים · ${N(fmt(e.sessions))} ביקורים</span>
+      <h4>לפי מקור</h4>${srows(e.by_source, e.views, (x) => x)}
+      ${page ? "" : `<h4>לפי עמוד</h4>${srows(e.by_page, e.views, pgName)}`}</div>
+    <div class="scard c2"><span class="l">המרות (הקלקות)</span><span class="d">תיאום שיחה, טלפון, מייל, וואטסאפ והתחלת שאלון</span><span class="v">${N(fmt(c.total))}</span>
+      <span class="s">${N(pct(c.sessions, e.sessions) + "%")} מהביקורים עשו לפחות המרה אחת</span>
+      <h4>לפי סוג</h4>${srows(c.by_kind, c.total, (x) => SUM_KIND[x] || x)}
+      <h4>לפי מקור</h4>${srows(c.by_source, c.total, (x) => x)}
+      ${page ? "" : `<h4>לפי עמוד</h4>${srows(c.by_page, c.total, pgName)}`}</div>
+    <div class="scard c3"><span class="l">לידים</span><span class="d">שאלונים שנשלחו בהצלחה</span><span class="v">${N(fmt(l.total))}</span>
+      <span class="s">${N(pct(l.total, e.sessions) + "%")} מהביקורים הסתיימו בליד</span>
+      ${page ? "" : `<h4>לפי עמוד</h4>${srows(l.by_page, l.total, pgName)}`}
+      <h4>לפי מקור</h4>${srows(l.by_source, l.total, (x) => x)}</div>`;
+}
+
+function renderNav() {
+  const counts = Object.fromEntries((data?.pages || []).map((p) => [p.page, p.views]));
+  const cur = PAGES.find(([k]) => k === page); if ($("page-title")) $("page-title").textContent = cur ? cur[1] + (cur[2] && cur[0] === "home" ? " · דף הבית" : "") : "כל האתר";
+  $("pages").innerHTML = PAGES.map(([k, l, sub]) => `<button role="tab" data-pg="${k}" aria-selected="${k === page}"><span>${esc(l)}</span><small>${k ? (counts[k] != null ? fmt(counts[k]) + " צפיות" : sub || "&nbsp;") : (data ? fmt(data.totals.views) + " צפיות" : "&nbsp;")}</small></button>`).join("");
+}
+
+function render() {
+  const d = data, t = d.totals, f = d.form;
+  $("state").hidden = true; $("content").hidden = false;
+  $("updated").textContent = "עודכן " + new Date(d.updated_at).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
+  renderNav();
+  renderPeriod(d); renderSummary(d.summary);
+  const all = !page, entries = t.entries || 0;
+  $("kpis").innerHTML = [
+    ["צפיות בעמוד" + (all ? "ים" : ""), fmt(t.views), `${fmt(t.visitors)} מבקרים · ${fmt(t.sessions)} ביקורים`],
+    ["זמן ממוצע בעמוד", dur(t.avg_page_seconds), `חציון ${dur(t.median_page_seconds)}`],
+    ["גלילה ממוצעת", t.avg_scroll + "%", `${pct((d.scroll.find((s) => s.pct === 90) || {}).views || 0, t.views)}% הגיעו לסוף`],
+    ["שלחו שאלון", fmt(t.form_submit), `${pct(t.form_submit, t.views)}% מהצפיות · ${fmt(t.form_start)} התחילו`, "hero"],
+    ["נטישה מיידית", pct(t.bounces, entries) + "%", "נכנסו, לא עשו כלום ויצאו תוך 15 שנ׳"],
+    ["עמודים לביקור", String(t.pages_per_session || 0), `זמן ממוצע באתר ${dur(t.avg_session_seconds)}`],
+    ["מעורבות", pct(t.engaged, t.views) + "%", "לחצו על משהו או נשארו 30 שנ׳+"],
+    ["מובייל", pct(t.mobile, t.views) + "%", `${fmt(t.returning)} ביקורים של מבקרים חוזרים`],
+  ].map(([l, v, s, c]) => `<div class="kpi ${c || ""}"><span class="l">${l}</span><span class="v">${String(v).includes("<") ? v : N(v)}</span><span class="s">${s}</span></div>`).join("");
+
+  // pages table (whole site only)
+  $("sec-pages").hidden = !all;
+  const order = ["home", "hls", "commercial", "agencies", "product", "about", "contact", "other"];
+  const pr = [...d.pages].sort((a, b) => order.indexOf(a.page) - order.indexOf(b.page));
+  $("pages-body").innerHTML = pr.length ? pr.map((p) => `<tr class="click" data-pg="${esc(p.page)}"><td><b>${esc(pgName(p.page))}</b></td>
+      <td class="n">${N(fmt(p.views))}</td><td class="n">${dur(p.avg_seconds)}</td><td class="n">${N(p.avg_scroll + "%")}</td>
+      <td class="n">${N(pct(p.reach_bottom, p.views) + "%")}</td><td class="n">${N(pct(p.bounces, p.entries) + "%")}</td>
+      <td class="n">${N(pct(p.exits, p.views) + "%")}</td><td class="n">${N(fmt(p.form_start))}</td>
+      <td class="n">${p.form_submit ? `<span class="tag good">${N(fmt(p.form_submit))}</span>` : N(0)}</td></tr>`).join("") : `<tr><td colspan="9" class="empty">אין עדיין צפיות בטווח הזה</td></tr>`;
+
+  // journey
+  $("sec-journey").hidden = all;
+  const secs = d.sections.filter((s) => s.name !== "header" && s.name !== "footer");
+  $("journey").innerHTML = secs.length ? `<div class="jrow jhead"><span></span><span>אזור בעמוד</span><span class="c">הגיעו אליו</span><span class="c hide-m">זמן ממוצע בו</span><span class="c">לחיצות</span></div>` +
+    secs.map((s, i) => { const r = pct(s.reached, s.page_views); return `<div class="jrow"><span class="i">${i + 1}</span>
+      <span class="nm">${esc(secName(s.name))}<div class="track"><div class="fill" style="width:${r}%"></div></div></span>
+      <span class="c"><b>${N(r + "%")}</b>${N(fmt(s.reached))} צפיות</span><span class="c hide-m"><b>${dur(s.avg_dwell)}</b></span><span class="c"><b>${N(fmt(s.clicks))}</b></span></div>`; }).join("")
+    : `<div class="empty">אין עדיין נתונים לעמוד הזה</div>`;
+
+  // questionnaire funnel
+  const stepN = Object.fromEntries((f.steps || []).map((s) => [s.step, s.views]));
+  const fs = [
+    ["צפו בעמוד", f.views_with_form], ["התחילו את השאלון", f.start],
+    ["עברו לשלב 2", stepN[1] || 0], ["עברו לשלב 3", stepN[2] || 0], ["הגיעו לפרטי קשר", stepN[3] || 0],
+    ["לחצו שליחה", f.submit_click], ["השאלון נשלח", f.submit],
+  ];
+  const top = Math.max(1, fs[0][1]);
+  $("funnel").innerHTML = fs.map(([l, v], i) => {
+    const prev = i ? fs[i - 1][1] : 0, drop = i > 1 && prev > 0 && v < prev ? `<div class="drop">↓ ${N(pct(prev - v, prev) + "%")} לא המשיכו (${fmt(prev - v)})</div>` : "";
+    return `${drop}<div class="fstep ${i === fs.length - 1 ? "done" : ""}"><span>${l}</span><span class="track"><span class="fill" style="width:${(v / top) * 100}%"></span></span><span class="val">${N(fmt(v))}<small>${N(pct(v, top) + "%")}</small></span></div>`;
+  }).join("") + (f.back ? `<p class="note">${fmt(f.back)} פעמים חזרו שלב אחורה</p>` : "") +
+    ((f.invalid || []).length ? `<p class="note">שדות שהוחזרו עם שגיאה: ${f.invalid.map((x) => `${esc(Q_NAME[x.field] || x.field)} (${fmt(x.views)})`).join(" · ")}</p>` : "") +
+    ((f.fields || []).length ? `<p class="note">התחילו להקליד: ${f.fields.map((x) => `${esc(Q_NAME[x.field] || x.field)} (${fmt(x.views)})`).join(" · ")}</p>` : "");
+
+  const byQ = {};
+  (f.answers || []).forEach((a) => { (byQ[a.q] = byQ[a.q] || { step: a.step, rows: [] }).rows.push(a); });
+  const qk = Object.keys(byQ).sort((a, b) => byQ[a].step - byQ[b].step);
+  $("answers").innerHTML = qk.length ? qk.map((q) => `<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:13.5px">${esc(Q_NAME[q] || q)}</b><div data-q="${esc(q)}" style="display:flex;flex-direction:column;gap:6px"></div></div>`).join("") : `<div class="empty">עוד אין תשובות</div>`;
+  qk.forEach((q) => { const tot = byQ[q].rows.reduce((s, r) => s + r.n, 0); bars($("answers").querySelector(`[data-q="${CSS.escape(q)}"]`), byQ[q].rows.map((r) => ({ l: r.a, v: r.n, s: pct(r.n, tot) + "%" }))); });
+
+  // clicks
+  bars($("kinds"), d.click_kinds.map((k) => ({ l: KIND[k.kind] || k.kind, v: k.clicks, s: `${fmt(k.sessions)} מבקרים` })));
+  $("clicks-body").innerHTML = d.clicks.length ? d.clicks.slice(0, 40).map((c) => `<tr><td class="txt">${esc(/^close$/i.test(c.label || "") ? "סגירת חלון (X)" : (c.label || "—"))}</td><td><span class="tag ${["cta", "phone", "email", "whatsapp"].includes(c.kind) ? "good" : ""}">${esc(KIND[c.kind] || c.kind)}</span></td>
+      <td>${esc(pgName(c.pg))}</td><td>${esc(secName(c.sec))}</td><td class="n">${N(fmt(c.clicks))}</td><td class="n">${N(fmt(c.sessions))}</td></tr>`).join("") : `<tr><td colspan="6" class="empty">עוד אין לחיצות</td></tr>`;
+
+  const fr = d.frustration || [];
+  $("frustration").innerHTML = fr.length ? fr.slice(0, 8).map((x) => `<p class="note"><span class="tag ${x.kind === "rage" ? "red" : "warn"}">${x.kind === "rage" ? "לחיצות עצבניות" : "לחיצה על משהו לא לחיץ"}</span> ${esc(x.label || "—")} · ${esc(secName(x.sec))}${all ? " · " + esc(pgName(x.pg)) : ""} (${fmt(x.count)})</p>`).join("") : `<div class="empty">לא נמצאו לחיצות עצבניות או לחיצות על דברים לא לחיצים</div>`;
+
+  // scroll + time
+  bars($("scroll"), d.scroll.map((s) => ({ l: `גללו ${s.pct}%`, v: s.views, s: pct(s.views, t.views) + "%" })), { hot: false });
+  const TB = ["עד 10 שניות", "10 עד 30 שניות", "30 עד 60 שניות", "1 עד 3 דקות", "יותר מ-3 דקות"];
+  bars($("time"), d.time_buckets.map((b, i) => ({ l: TB[i] || b.label, v: b.views, s: pct(b.views, t.views) + "%" })), { hot: false });
+
+  // sources / flows / devices
+  bars($("sources"), d.sources.map((s) => ({ l: s.source, v: s.sessions, s: `${dur(s.avg_seconds)}${s.submit ? ` · ${s.submit} שאלונים` : ""}` })));
+  $("campaigns").innerHTML = d.campaigns.length ? `<p class="note" style="margin-top:6px">קמפיינים: ${d.campaigns.slice(0, 8).map((c) => `${esc(c.campaign)} (${fmt(c.sessions)}${c.submit ? `, ${c.submit} שאלונים` : ""})`).join(" · ")}</p>` : "";
+  bars($("flows"), d.flows.filter((x) => x.from !== x.to).slice(0, 12).map((x) => ({ l: `${pgName(x.from)} ← ${pgName(x.to)}`, v: x.n })));
+  bars($("devices"), d.devices.map((x) => ({ l: x.device === "mobile" ? "מובייל" : "מחשב", v: x.sessions, s: `${dur(x.avg_seconds)}${x.submit ? ` · ${x.submit} שאלונים` : ""}` })));
+  columns($("hours"), Array.from({ length: 24 }, (_, h) => ({ l: String(h), v: (d.hours.find((x) => x.h === h) || {}).views || 0 })), 3);
+  columns($("days"), d.days.map((x) => ({ l: x.date.slice(8) + "." + x.date.slice(5, 7), v: x.views, g: x.submit })), 1);
+
+  // recent visits
+  $("recent-body").innerHTML = d.recent.length ? d.recent.map((r) => `<tr class="click" data-sid="${esc(r.sid)}">
+      <td>${N(new Date(r.at).toLocaleString("he-IL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }))}</td>
+      <td>${esc(r.source)}${r.campaign ? `<br><small class="note">${esc(r.campaign)}</small>` : ""}</td><td>${r.device === "mobile" ? "מובייל" : "מחשב"}</td>
+      <td><div class="path">${(r.path || []).map((p) => esc(pgName(p))).join("<i>←</i>")}</div></td><td class="n">${dur(r.seconds)}</td>
+      <td>${r.submit ? `<span class="tag good">נשלח</span>` : r.fstart ? `<span class="tag warn">התחיל ועזב</span>` : `<span class="tag">—</span>`}</td></tr>`).join("") : `<tr><td colspan="6" class="empty">עוד אין ביקורים בטווח הזה</td></tr>`;
+}
+
+function columns(el, rows, every) {
+  if (!rows.length || !rows.some((r) => r.v)) { el.innerHTML = `<div class="empty">אין עדיין נתונים</div>`; return; }
+  const W = 720, H = 150, max = Math.max(1, ...rows.map((r) => r.v)), bw = W / rows.length;
+  el.innerHTML = `<svg viewBox="0 -14 ${W} ${H + 34}" role="img">${rows.map((r, i) => {
+    const h = (r.v / max) * H, x = i * bw + bw * 0.15, w = bw * 0.7;
+    return `<g><title>${esc(r.l)}: ${r.v}</title><rect x="${x}" y="${H - h}" width="${w}" height="${Math.max(h, r.v ? 2 : 0)}" rx="3" fill="${r.g ? "#12b5cb" : "#1a73e8"}"></rect>
+      ${r.v && rows.length <= 31 ? `<text x="${x + w / 2}" y="${H - h - 4}" text-anchor="middle" font-size="11" fill="#5f6368">${r.v}</text>` : ""}
+      ${i % every === 0 ? `<text x="${x + w / 2}" y="${H + 16}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(r.l)}</text>` : ""}</g>`;
+  }).join("")}</svg>`;
+}
+
+const EV_TEXT = (e) => {
+  const lbl = esc(e.label || "");
+  switch (e.t) {
+    case "page_view": return [`כניסה לעמוד ${esc(pgName(e.pg))}${e.src ? ` · מקור: ${esc(e.src)}` : ""}`, "pg"];
+    case "section": return [`צפייה באזור: ${esc(secName(e.n))}`];
+    case "scroll": return [`גלילה ל-${e.v}% מהעמוד`];
+    case "click": return [`לחיצה: ${lbl || "—"} <span class="tag">${esc(KIND[e.n] || e.n)}</span>`, ["cta", "phone", "email", "whatsapp"].includes(e.n) ? "ok" : ""];
+    case "popup": return [`פתיחת פרטי מערכת: ${esc(e.n)}`];
+    case "ux": return [e.n === "rage" ? `לחיצות עצבניות: ${lbl}` : `לחיצה על משהו לא לחיץ: ${lbl}`, "bad"];
+    case "form":
+      switch (e.n) {
+        case "start": return ["התחלת השאלון"];
+        case "answer": return [`תשובה · ${esc(Q_NAME[e.q] || e.q)}: ${esc(e.a)}`];
+        case "step": return [`מעבר לשלב ${e.v + 1} בשאלון`];
+        case "back": return [`חזרה לשלב ${e.v + 1} בשאלון`];
+        case "field": return [`התחלת הקלדה בשדה ${esc(Q_NAME[e.q] || e.q)}`];
+        case "invalid": return [`שגיאה בשדה ${esc(Q_NAME[e.q] || e.q)}`, "bad"];
+        case "submit_click": return ["לחיצה על שליחה"];
+        case "submit": return ["השאלון נשלח ✓", "ok"];
+      }
+  }
+  return [esc(e.t + " " + (e.n || ""))];
+};
+
+async function openSession(sid) {
+  const dlg = $("dlg"); $("tl").innerHTML = `<li><span></span><span class="note">טוען…</span></li>`; dlg.showModal();
+  try {
+    const r = await fetch(`${EP}&k=session&sid=${encodeURIComponent(sid)}`, { cache: "no-store" });
+    const evs = await r.json();
+    const t0 = evs.length ? new Date(evs[0].at).getTime() : 0;
+    $("dlg-t").textContent = evs.length ? `ביקור · ${new Date(t0).toLocaleString("he-IL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}${evs[0].device ? " · " + (evs[0].device === "mobile" ? "מובייל" : "מחשב") : ""}` : "ביקור";
+    $("tl").innerHTML = evs.map((e) => { const [txt, cls] = EV_TEXT(e), s = Math.round((new Date(e.at).getTime() - t0) / 1000); return `<li class="${cls || ""}"><span class="t">${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</span><span>${txt}</span></li>`; }).join("") || `<li><span></span><span class="note">אין אירועים</span></li>`;
+  } catch { $("tl").innerHTML = `<li><span></span><span class="note">לא הצלחנו לטעון את הביקור</span></li>`; }
+}
+
+async function load() {
+  clearTimeout(timer);
+  document.querySelectorAll("#range button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === preset)));
+  try {
+    const r = await fetch(`${EP}&k=ux&p=${preset}${page ? "&pg=" + page : ""}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json(); render();
+  } catch (e) {
+    if (!data) { $("state").hidden = false; $("state").textContent = "לא הצלחנו לטעון את הנתונים. ננסה שוב בעוד דקה."; }
+  }
+  timer = setTimeout(load, 60000);
+}
+function setUrl() { const u = new URL(location.href); u.searchParams.set("p", preset); page ? u.searchParams.set("pg", page) : u.searchParams.delete("pg"); history.replaceState(null, "", u); }
+
+$("range").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; preset = b.dataset.p; setUrl(); load(); });
+document.addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-pg]");
+  if (tab) { page = tab.dataset.pg; setUrl(); renderNav(); window.scrollTo({ top: 0, behavior: "smooth" }); load(); return; }
+  const row = e.target.closest("tr[data-sid]"); if (row) openSession(row.dataset.sid);
+});
+$("dlg-x").addEventListener("click", () => $("dlg").close());
+$("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) $("dlg").close(); });
+renderNav(); load();
+</script>
+</body>
+</html>

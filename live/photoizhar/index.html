@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>פוטו יזהר | דשבורד שיווק</title>
+<meta property="og:title" content="פוטו יזהר | דשבורד שיווק">
+<meta property="og:description" content="כמה הוצאנו על פרסום במטא ובגוגל, כמה הכניסה החנות ומאיפה, ושיחות טלפון. לייב, TripleBoost">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap">
+<style>
+
+:root {
+  --bg: #f4f6fb; --surface: #ffffff; --fg: #111a33; --muted: #5b6480; --line: #e0e5f0;
+  --accent: #1a3cff; --accent-2: #12b8ea; --accent-soft: #e8edff; --bar: #c9d1e6;
+  --good: #14804f; --good-soft: #e3f4ec; --warn: #b26a00; --warn-soft: #fbf0dc; --bad: #b42318; --bad-soft: #fde8e6;
+  --f-display: "Rubik", "Arial Hebrew", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Hebrew", "Arial Hebrew", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.6;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 30px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 700; }
+h2 { font-size: 20px; font-weight: 600; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+.sub { color: var(--muted); font-size: 13.5px; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+main { display: flex; flex-direction: column; gap: 30px; }
+main[hidden], section[hidden] { display: none; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+
+/* Header */
+.top { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.top-band { height: 6px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.top-in { padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 18px; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand .tb { height: 30px; width: auto; }
+.brand .client-word { font-family: var(--f-display); font-weight: 700; font-size: 26px; letter-spacing: .02em; line-height: 1; direction: ltr; }
+.title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.chip { font-size: 13px; font-weight: 500; padding: 3px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.chip.on { background: var(--good-soft); color: var(--good); }
+.chip.off { background: var(--warn-soft); color: var(--warn); }
+.live { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 rgba(20,128,79,.5); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(20,128,79,0); } 100% { box-shadow: 0 0 0 0 rgba(20,128,79,0); } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.events[hidden] { display: none; }
+.events { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%; }
+.events button { font: inherit; cursor: pointer; border: 0; background: transparent; padding: 7px 16px; border-radius: 9px; color: var(--muted); font-weight: 500; font-size: 14.5px; white-space: nowrap; }
+.events button[aria-pressed="true"] { background: var(--surface); color: var(--fg); font-weight: 600; box-shadow: 0 1px 3px rgba(17,26,51,.12); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; padding: 7px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:focus-visible, th button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kpi .l { font-size: 13px; color: var(--muted); }
+.kpi .v { font-family: var(--f-display); font-size: 30px; font-weight: 700; line-height: 1.3; }
+.kpi .h { font-size: 12.5px; color: var(--muted); }
+.kpi.hero { background: linear-gradient(135deg, var(--accent), #2a6cff 60%, var(--accent-2)); border-color: transparent; color: #fff; }
+.kpi.hero .l, .kpi.hero .h { color: rgba(255,255,255,.88); }
+.kpis.small { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.kpis.small .kpi { padding: 12px 14px; }
+.kpis.small .v { font-size: 20px; font-weight: 600; }
+#kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kgroup { display: flex; flex-direction: column; gap: 8px; }
+.kgroup > span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+/* Funnel */
+.funnel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.fstep { display: grid; grid-template-columns: 130px minmax(0, 1fr) 150px; gap: 12px; align-items: center; font-size: 14px; }
+.fstep .track { height: 26px; border-radius: 6px; background: var(--bg); overflow: hidden; }
+.fstep .fill { height: 100%; border-radius: 6px; background: linear-gradient(270deg, var(--accent-2), var(--accent)); min-width: 3px; }
+.fstep .val { font-weight: 600; text-align: end; }
+.fstep .val small { color: var(--muted); font-weight: 400; margin-inline-start: 6px; }
+
+/* Charts */
+.charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 8px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .legend { display: flex; gap: 18px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; align-items: center; }
+.chart .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-inline-end: 6px; }
+.chart .legend i.ln { height: 0; border-top: 2px dashed var(--bad); border-radius: 0; vertical-align: 3px; }
+.chart .slot { cursor: pointer; }
+.chart .slot:hover rect.hit, .chart .slot.sel rect.hit { fill: rgba(26,60,255,.06); }
+.cap { font-size: 13px; color: var(--muted); min-height: 21px; }
+.cap b { color: var(--fg); font-weight: 600; }
+.empty { color: var(--muted); font-size: 14px; padding: 18px 0; text-align: center; }
+
+/* Tables */
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: start; white-space: nowrap; vertical-align: middle; }
+thead th { font-size: 12.5px; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); background: var(--surface); }
+thead th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+thead th button[data-dir]::after { content: attr(data-dir); margin-inline-start: 4px; color: var(--accent); }
+tbody td { border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: end; font-variant-numeric: tabular-nums; }
+.name { white-space: normal; min-width: 210px; }
+.name b { font-weight: 500; display: block; line-height: 1.35; }
+.name small { color: var(--muted); font-size: 12.5px; display: block; line-height: 1.3; margin-top: 2px; }
+.adcell { display: flex; gap: 10px; align-items: center; }
+.adcell img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--bg); flex: none; }
+.adcell .ph { width: 44px; height: 44px; border-radius: 8px; background: var(--bg); flex: none; }
+tr.total td { font-weight: 600; background: var(--accent-soft); border-bottom: 0; }
+.st { display: inline-block; font-size: 11.5px; font-weight: 500; padding: 0 8px; border-radius: 99px; margin-inline-start: 6px; vertical-align: 1px; background: var(--bg); color: var(--muted); }
+.st.on { background: var(--good-soft); color: var(--good); }
+.st.bad { background: var(--bad-soft); color: var(--bad); }
+.ev { display: inline-block; font-size: 11.5px; padding: 0 7px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-inline-start: 6px; vertical-align: 1px; direction: ltr; }
+.good { color: var(--good); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; }
+.dash { color: #b7bdd0; }
+.more { font: inherit; font-size: 14px; cursor: pointer; align-self: center; padding: 7px 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font-weight: 500; }
+
+/* Breakdowns */
+.split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.brow { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 10px; align-items: center; font-size: 13.5px; }
+.brow .track { height: 16px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.brow .fill { height: 100%; background: linear-gradient(270deg, var(--accent-2), var(--accent)); border-radius: 5px; }
+.brow .val { grid-column: 2; color: var(--muted); font-size: 12.5px; margin-top: -2px; }
+.brow .val b { color: var(--fg); font-weight: 600; }
+
+/* Goal */
+.goal { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+.goal-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.goal-big { font-family: var(--f-display); font-size: clamp(30px, 5vw, 44px); font-weight: 700; line-height: 1.1; }
+.goal-big small { font-size: .5em; color: var(--muted); font-weight: 600; }
+.gstate { font-size: 14px; font-weight: 600; padding: 4px 14px; border-radius: 99px; }
+.gstate.bad { background: var(--bad-soft); color: var(--bad); } .gstate.good { background: var(--good-soft); color: var(--good); }
+.gbar { position: relative; height: 18px; background: var(--bg); border-radius: 9px; overflow: visible; }
+.gbar .fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 9px; background: linear-gradient(270deg, var(--accent-2), var(--accent)); }
+.gbar .mark { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--fg); }
+.gbar-l { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.gbar-l i { display: inline-block; width: 2px; height: 11px; background: var(--fg); vertical-align: -1px; margin-inline-end: 6px; }
+.goal .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.goal .kpi { background: var(--bg); border-color: transparent; }
+.goal .kpi.hero { background: linear-gradient(135deg, var(--accent), #2a6cff 60%, var(--accent-2)); }
+.goal .kpi.warn { background: var(--bad-soft); }
+.goal .kpi.warn .v { color: var(--bad); }
+.how { display: flex; flex-direction: column; gap: 6px; font-size: 14px; background: var(--accent-soft); border-radius: 12px; padding: 16px 20px; }
+.how h3 { margin-bottom: 2px; }
+.how p { line-height: 1.55; }
+.chart .legend i.dash2 { height: 0; border-top: 2px dashed #8a93ad; border-radius: 0; vertical-align: 3px; }
+.chart .legend i.dot2 { height: 0; border-top: 2px dotted var(--bad); border-radius: 0; vertical-align: 3px; }
+.legend-box { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.legend-box b { color: var(--fg); font-weight: 600; }
+.state { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 30px; text-align: center; color: var(--muted); }
+.loading .kpi .v, .loading .fstep .val { color: transparent; background: linear-gradient(90deg, #eef1f7, #f7f8fb, #eef1f7); border-radius: 6px; }
+.loading .kpi.hero .v { background: rgba(255,255,255,.25); }
+footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 1000px) { #kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } #kpis .hero { grid-column: 1 / -1; } .kpis.small { grid-template-columns: repeat(3, minmax(0, 1fr)); } .split { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .kpis, .goal .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .goal { padding: 18px; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .fstep { grid-template-columns: 96px minmax(0, 1fr) 118px; font-size: 13px; }
+  .top-in { padding: 18px; }
+  .name { min-width: 170px; }
+  .tbl td:first-child, .tbl th:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); z-index: 1; box-shadow: -1px 0 0 var(--line) inset; }
+  .tbl tr.total td:first-child { background: var(--accent-soft); }
+}
+@media (max-width: 460px) {
+  body { padding-block: 16px 40px; }
+  .kpis.small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi .v { font-size: 23px; }
+  .brand .tb { height: 24px; } .brand .client-word { font-size: 21px; }
+  .events { width: 100%; } .events button { flex: 1; padding: 7px 6px; font-size: 13.5px; }
+  .tabs button { padding: 6px 12px; font-size: 13.5px; }
+  .adcell img, .adcell .ph { width: 36px; height: 36px; }
+}
+
+/* Photo Izhar */
+.brand .client { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; font-family: var(--f-display); font-weight: 700; font-size: 24px; line-height: 1; }
+.client-sub { font-family: var(--f-body); font-size: 13px; font-weight: 500; color: var(--muted); }
+#kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.split2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.wait { background: var(--warn-soft); color: var(--warn); border-radius: 12px; padding: 14px 18px; font-size: 14px; }
+.chart .legend i.b1 { background: var(--accent); } .chart .legend i.b2 { background: var(--accent-2); } .chart .legend i.b3 { background: var(--good); }
+@media (max-width: 1000px) { #kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .split2 { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-band"></div>
+    <div class="top-in">
+      <div class="brand">
+        <span class="client">פוטו יזהר<small class="client-sub">שיווק · מטא, גוגל והחנות באתר</small></span>
+        <img class="tb" src="/logo.png" alt="TripleBoost">
+      </div>
+      <div class="title-row">
+        <div>
+          <h1>דשבורד שיווק</h1>
+          <div class="meta">
+            <span class="live"><span class="dot" aria-hidden="true"></span>ממנהל המודעות של מטא, מגוגל אדס ומההזמנות בחנות</span>
+            <span id="upd">טוען…</span>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="tabs" id="presets" role="group" aria-label="טווח תאריכים">
+          <button type="button" data-p="today">היום</button>
+          <button type="button" data-p="yesterday">אתמול</button>
+          <button type="button" data-p="last_7d">7 ימים</button>
+          <button type="button" data-p="last_30d" aria-pressed="true">30 ימים</button>
+          <button type="button" data-p="maximum">מ-1.9.2026</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="err" class="state" hidden>הנתונים לא זמינים כרגע. נסו לרענן בעוד כמה דקות.</div>
+
+  <main id="main" class="loading">
+    <section aria-label="עיקר">
+      <div class="kpis" id="kpis"></div>
+      <div id="waits"></div>
+    </section>
+
+    <section>
+      <h2>לפי פלטפורמה</h2>
+      <div class="tbl"><table id="tPlat"></table></div>
+    </section>
+
+    <section>
+      <h2>לפי יום</h2>
+      <div class="chart">
+        <div class="legend"><span><i class="b1"></i>הוצאה על פרסום</span><span><i class="b3"></i>הכנסה מהחנות</span><span><i class="b2"></i>מתוכה מפרסום</span></div>
+        <div id="chart"></div>
+        <div class="cap" id="cap"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>הכנסות החנות לפי מקור</h2>
+      <div class="tbl"><table id="tCh"></table></div>
+    </section>
+
+    <section id="sGoogle">
+      <h2>גוגל אדס · קמפיינים</h2>
+      <div class="tbl"><table id="tG"></table></div>
+      <h3>גוגל אדס · המרות לפי סוג</h3>
+      <div class="tbl"><table id="tGa"></table></div>
+    </section>
+
+    <section>
+      <h2>מטא · קמפיינים</h2>
+      <div class="tbl"><table id="tM"></table></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>הכנסה מהחנות = הזמנות ששולמו (בטיפול / הושלמה), אחרי זיכויים. המקור לפי שיוך ההזמנות של ווקומרס.</span>
+    <span>TripleBoost</span>
+  </footer>
+</div>
+<script>
+const BASE = "https://bbupowzicprgtfltyepd.supabase.co/functions/v1/";
+const CH = { google_ads: "גוגל אדס", meta_ads: "מטא (ממומן)", organic: "גוגל אורגני", direct: "ישיר", social: "רשתות (לא ממומן)", referral: "הפניה מאתר", whatsapp: "וואטסאפ", email_sms: "מייל / SMS", manual: "הוזן ידנית", other: "אחר", unknown: "לא ידוע" };
+const ST = { ACTIVE: ["פעיל", "on"], ENABLED: ["פעיל", "on"], PAUSED: ["מושהה", ""], CAMPAIGN_PAUSED: ["מושהה", ""], COMPLETED: ["הסתיים", ""], REMOVED: ["הוסר", ""], DELETED: ["נמחק", ""], WITH_ISSUES: ["בעיה", "bad"] };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const n0 = (v) => (v == null ? '<span class="dash">—</span>' : `<span class="num">${Math.round(v).toLocaleString("en-US")}</span>`);
+const n1 = (v) => (v == null ? '<span class="dash">—</span>' : `<span class="num">${(+v).toLocaleString("en-US", { maximumFractionDigits: 1 })}</span>`);
+const ils = (v) => (v == null ? '<span class="dash">—</span>' : `<span class="num">₪${Math.round(v).toLocaleString("en-US")}</span>`);
+const x2 = (v) => (v == null ? '<span class="dash">—</span>' : `<span class="num">${(+v).toFixed(2)}</span>`);
+const st = (s) => { const [l, c] = ST[s] || [s || "", ""]; return l ? `<span class="st ${c}">${esc(l)}</span>` : ""; };
+const dm = (d) => `${+d.slice(8, 10)}.${+d.slice(5, 7)}`;
+let preset = "last_30d";
+
+function kpi(l, v, h = "", hero = false) { return `<div class="kpi${hero ? " hero" : ""}"><span class="l">${l}</span><span class="v">${v}</span><span class="h">${h}</span></div>`; }
+function table(el, head, rows, total) {
+  document.getElementById(el).innerHTML = `<thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>${
+    rows.length ? rows.map((r) => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ' class="name"'}>${c}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${head.length}" class="empty">אין נתונים בטווח הזה</td></tr>`
+  }${total ? `<tr class="total">${total.map((c, i) => `<td${i ? ' class="n"' : ""}>${c}</td>`).join("")}</tr>` : ""}</tbody>`;
+}
+
+async function load() {
+  document.querySelectorAll("#presets button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.p === preset));
+  const get = (fn) => fetch(`${BASE}${fn}?c=photoizhar&p=${preset}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const [M, S] = await Promise.all([get("adsLive"), get("shopLive")]);
+  if (!M && !S) { document.getElementById("err").hidden = false; return; }
+  document.getElementById("err").hidden = true;
+  document.getElementById("main").classList.remove("loading");
+  render(M, S);
+}
+
+function render(M, S) {
+  const mt = M?.total || {}, shop = S?.shop || {}, G = S?.google || null, gt = G?.total || {};
+  const shopOn = !!shop.updated_at;
+  const chRev = (k) => (shop.channels || []).find((c) => c.key === k) || { orders: 0, revenue: 0 };
+  const spend = (mt.spend || 0) + (gt.cost || 0);
+  const adsRev = shop.ads_revenue || 0;
+
+  document.getElementById("kpis").innerHTML = [
+    kpi("הוצאה על פרסום", ils(spend), `מטא ${ils(mt.spend || 0)} · גוגל ${G ? ils(gt.cost) : "—"}`, true),
+    kpi("הכנסה מפרסום (בחנות)", shopOn ? ils(adsRev) : "—", shopOn ? `${n0(shop.ads_orders)} הזמנות מגוגל ומטא` : "החנות עוד לא מחוברת"),
+    kpi("החזר על הפרסום (ROAS)", shopOn && spend ? x2(adsRev / spend) : "—", "הכנסה מפרסום ÷ הוצאה"),
+    kpi("שיחות טלפון מגוגל", G ? n0(gt.calls) : "—", G ? `${n1(G.call_conversions)} שיחות שנספרו כהמרה` : "גוגל עוד לא מחובר"),
+    kpi("כל הכנסות החנות", shopOn ? ils(shop.revenue) : "—", shopOn ? `${n0(shop.orders)} הזמנות ששולמו` : ""),
+    kpi("סל ממוצע", shopOn ? ils(shop.aov) : "—", shopOn ? `${n0(shop.cancelled)} בוטלו` : ""),
+    kpi("עלות להזמנה מפרסום", shopOn && shop.ads_orders ? ils(spend / shop.ads_orders) : "—", "הוצאה ÷ הזמנות מפרסום"),
+    kpi("קליקים", n0((mt.link_clicks || 0) + (gt.clicks || 0)), `מטא ${n0(mt.link_clicks || 0)} · גוגל ${G ? n0(gt.clicks) : "—"}`),
+  ].join("");
+
+  const waits = [];
+  if (!shopOn) waits.push("נתוני ההזמנות מהחנות עוד לא מחוברים.");
+  if (!G) waits.push("נתוני גוגל אדס עוד לא מחוברים.");
+  document.getElementById("waits").innerHTML = waits.map((w) => `<div class="wait">${w}</div>`).join("");
+
+  const g = chRev("google_ads"), m = chRev("meta_ads");
+  const roas = (r, s) => (shopOn && s ? x2(r / s) : '<span class="dash">—</span>');
+  table("tPlat", ["פלטפורמה", "הוצאה", "קליקים", "המרות (לפי הפלטפורמה)", "ערך המרות (לפי הפלטפורמה)", "הזמנות בחנות", "הכנסה בחנות", "ROAS בחנות", "שיחות"], [
+    ["מטא", ils(mt.spend || 0), n0(mt.link_clicks || 0), n0(mt.purchases || 0), ils(mt.revenue || 0), shopOn ? n0(m.orders) : "—", shopOn ? ils(m.revenue) : "—", roas(m.revenue, mt.spend), '<span class="dash">—</span>'],
+    ["גוגל אדס", G ? ils(gt.cost) : "—", G ? n0(gt.clicks) : "—", G ? n1(gt.conversions) : "—", G ? ils(gt.value) : "—", shopOn ? n0(g.orders) : "—", shopOn ? ils(g.revenue) : "—", G ? roas(g.revenue, gt.cost) : "—", G ? n0(gt.calls) : "—"],
+  ], ["סה״כ", ils(spend), n0((mt.link_clicks || 0) + (gt.clicks || 0)), n1((mt.purchases || 0) + (gt.conversions || 0)), ils((mt.revenue || 0) + (gt.value || 0)), shopOn ? n0(shop.ads_orders) : "—", shopOn ? ils(adsRev) : "—", roas(adsRev, spend), G ? n0(gt.calls) : "—"]);
+
+  // Daily: spend (Meta + Google) vs store revenue.
+  const days = new Map();
+  const day = (d) => days.get(d) || days.set(d, { spend: 0, rev: 0, ads: 0 }).get(d);
+  for (const r of M?.daily || []) day(r.date).spend += r.spend || 0;
+  for (const r of G?.daily || []) day(r.date).spend += r.cost || 0;
+  for (const r of shop.daily || []) { const x = day(r.date); x.rev += r.revenue; x.ads += r.ads_revenue; }
+  chart([...days].sort(([a], [b]) => a.localeCompare(b)));
+
+  table("tCh", ["מקור", "הזמנות", "הכנסה", "סל ממוצע", "חלק מההכנסה"], (shop.channels || []).map((c) => [
+    esc(CH[c.key] || c.key), n0(c.orders), ils(c.revenue), ils(c.aov), `<span class="num">${shop.revenue ? Math.round((c.revenue * 100) / shop.revenue) : 0}%</span>`,
+  ]), shopOn ? ["סה״כ", n0(shop.orders), ils(shop.revenue), ils(shop.aov), "100%"] : null);
+
+  document.getElementById("sGoogle").hidden = !G;
+  if (G) {
+    const byId = new Map((shop.google_campaigns || []).map((c) => [String(c.id), c]));
+    table("tG", ["קמפיין", "הוצאה", "קליקים", "המרות", "ערך המרות", "ROAS", "שיחות", "הזמנות בחנות", "הכנסה בחנות"], G.campaigns.filter((c) => c.cost > 0 || c.status === "ENABLED").map((c) => {
+      const s = byId.get(String(c.id)) || { orders: 0, revenue: 0 };
+      return [`<b>${esc(c.name)}</b>${st(c.status)}`, ils(c.cost), n0(c.clicks), n1(c.conversions), ils(c.value), x2(c.roas), n0(c.calls), n0(s.orders), ils(s.revenue)];
+    }));
+    table("tGa", ["סוג המרה", "המרות", "ערך"], (G.actions || []).map((a) => [esc(a.name), n1(a.conversions), ils(a.value)]));
+  }
+
+  table("tM", ["קמפיין", "הוצאה", "קליקים", "הוספה לסל", "רכישות", "ערך רכישות", "ROAS"], (M?.campaigns || []).map((c) => [
+    `<b>${esc(c.name)}</b>${st(c.status)}`, ils(c.spend), n0(c.link_clicks), n0(c.add_to_cart), n0(c.purchases), ils(c.revenue), x2(c.roas),
+  ]));
+
+  const t = [M?.updated_at, shop.updated_at, G?.updated_at].filter(Boolean).sort().pop();
+  document.getElementById("upd").textContent = t ? `עודכן ${new Date(t).toLocaleString("he-IL", { timeZone: "Asia/Jerusalem", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })}` : "";
+}
+
+function chart(rows) {
+  const el = document.getElementById("chart"), cap = document.getElementById("cap");
+  if (!rows.length) { el.innerHTML = '<div class="empty">אין נתונים בטווח הזה</div>'; cap.textContent = ""; return; }
+  const W = 1000, H = 240, pad = 24, n = rows.length, bw = (W - pad) / n;
+  const max = Math.max(1, ...rows.map(([, r]) => Math.max(r.spend, r.rev)));
+  const y = (v) => H - (v / max) * (H - 10);
+  const w3 = Math.max(1, bw / 3.4);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H + 22}" role="img" aria-label="הוצאה והכנסה לפי יום">${rows.map(([d, r], i) => {
+    const x = W - (i + 1) * bw; // RTL: first day on the right
+    return `<g class="slot" data-i="${i}"><rect class="hit" x="${x}" y="0" width="${bw}" height="${H}" fill="transparent"/>
+      <rect x="${x + bw / 2 - w3 * 1.5}" y="${y(r.spend)}" width="${w3}" height="${H - y(r.spend)}" rx="2" fill="var(--accent)"/>
+      <rect x="${x + bw / 2 - w3 * 0.5}" y="${y(r.rev)}" width="${w3}" height="${H - y(r.rev)}" rx="2" fill="var(--good)"/>
+      <rect x="${x + bw / 2 + w3 * 0.5}" y="${y(r.ads)}" width="${w3}" height="${H - y(r.ads)}" rx="2" fill="var(--accent-2)"/>
+      ${n <= 31 && (n <= 10 || i % Math.ceil(n / 10) === 0) ? `<text x="${x + bw / 2}" y="${H + 16}" text-anchor="middle" font-size="12" fill="#5b6480">${dm(d)}</text>` : ""}</g>`;
+  }).join("")}<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--line)"/></svg>`;
+  const show = (i) => { const [d, r] = rows[i]; cap.innerHTML = `<b>${dm(d)}</b> · הוצאה ₪${Math.round(r.spend).toLocaleString("en-US")} · הכנסה מהחנות ₪${Math.round(r.rev).toLocaleString("en-US")} · מתוכה מפרסום ₪${Math.round(r.ads).toLocaleString("en-US")}`; };
+  el.querySelectorAll(".slot").forEach((s) => s.addEventListener("click", () => { el.querySelectorAll(".slot").forEach((o) => o.classList.remove("sel")); s.classList.add("sel"); show(+s.dataset.i); }));
+  show(rows.length - 1);
+}
+
+document.getElementById("presets").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; preset = b.dataset.p; load(); });
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
