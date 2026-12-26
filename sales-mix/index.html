@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תמהיל העמלות שלך | TripleBoost</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Read-only commission calculator for one salesperson. He moves a slider for the deals he closes in a month and sees his monthly pay, his current tier, the amount per deal and what the next tier adds. Black-and-white Hebrew right-to-left layout.">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#0a0a0a);--card:light-dark(#fff,#111);--line:light-dark(#eaeaea,#262626);--line2:light-dark(#d4d4d4,#3a3a3a);--ink:light-dark(#171717,#ededed);--muted:light-dark(#666,#a1a1a1);--faint:light-dark(#8f8f8f,#7c7c7c);--inv:light-dark(#fff,#0a0a0a);--ok:light-dark(#0f7b35,#5fd48a);--okb:light-dark(#e8f7ec,#0f2a19);--hover:light-dark(#f2f2f2,#1a1a1a);--blue:#0253FC}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.n{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 60px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top img{height:26px}
+:root .logo-dark{display:none}
+@media (prefers-color-scheme:dark){.logo-light{display:none}:root .logo-dark{display:block}}
+h1{font-size:34px;line-height:1.1;font-weight:600;margin:0}
+.sub{color:var(--muted);margin-top:6px}
+h2{font-size:16px;font-weight:500;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cb{padding:16px}
+.faint{color:var(--faint);font-size:13px}
+.hero{background:var(--ink);color:var(--inv);border-radius:8px;padding:22px 20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:20px;align-items:center}
+.hero .l{opacity:.75;font-size:14px}
+.hero .big{font-family:"Geist Mono",monospace;font-size:52px;font-weight:500;line-height:1.05;direction:ltr;text-align:right}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.split div{border:1px solid color-mix(in srgb,var(--inv) 25%,transparent);border-radius:6px;padding:10px 12px}
+.split b{display:block;font-family:"Geist Mono",monospace;font-weight:500;font-size:20px;direction:ltr;text-align:right}
+.split span{font-size:13px;opacity:.75}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero .big{font-size:42px}.split{grid-template-columns:1fr 1fr}}
+.sl{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:center}
+.sl .v{font-family:"Geist Mono",monospace;font-size:30px;font-weight:500}
+.sl .v small{font-family:Rubik;font-size:15px;font-weight:400;color:var(--muted)}
+@media(max-width:600px){.sl{grid-template-columns:1fr}}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}
+.ticks{display:flex;justify-content:space-between;direction:rtl;font-family:"Geist Mono",monospace;font-size:12px;color:var(--faint);margin-top:-6px}
+input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.next{display:flex;gap:14px;align-items:flex-start;border:1px dashed var(--line2);border-radius:8px;padding:14px 16px;background:var(--card)}
+.next .ic{flex:none;width:34px;height:34px;border-radius:999px;background:var(--okb);color:var(--ok);display:grid;place-items:center;font-weight:600}
+.next b{font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{color:var(--muted);font-size:13px;font-weight:400;text-align:right;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+td{padding:9px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tr.on td{background:var(--hover);font-weight:500}
+tr.on td:first-child{box-shadow:inset -3px 0 0 var(--ink)}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;background:var(--okb);color:var(--ok);margin-inline-start:6px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px;direction:rtl;padding:0 4px}
+.bars i{flex:1;background:var(--line2);border-radius:2px 2px 0 0;cursor:pointer;transition:background .15s}
+.bars i.on{background:var(--ink)}
+.bars i:hover{background:var(--muted)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--muted)}
+.note b{color:var(--ink);font-weight:500}
+.note ul{margin:6px 0 0;padding-inline-start:18px}
+.note li+li{margin-top:4px}
+.lock{font-size:13px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 10px;white-space:nowrap}
+</style>
+</head>
+<body>
+<main id="app" hidden>
+  <div class="top">
+    <img class="logo-light" src="/logo.png" alt="TripleBoost">
+    <span class="lock">תצוגה בלבד</span>
+  </div>
+  <div>
+    <h1 id="title">תמהיל העמלות שלך</h1>
+    <div class="sub">הזיזו את כמות העסקאות ותראו בדיוק כמה תרוויחו החודש, באיזו מדרגה אתם ומה נותנת המדרגה הבאה.</div>
+  </div>
+
+  <section class="hero" aria-live="polite">
+    <div>
+      <div class="l">המשכורת שלך החודש (ברוטו)</div>
+      <div class="big" id="total"></div>
+    </div>
+    <div class="split">
+      <div><span>בסיס</span><b id="sBase"></b></div>
+      <div><span>עמלות</span><b id="sComm"></b></div>
+      <div><span id="sTierL">המדרגה שלך</span><b id="sTier"></b></div>
+    </div>
+  </section>
+
+  <div class="card"><div class="cb">
+    <div class="sl">
+      <div><div class="faint">עסקאות שסגרתי החודש</div><div class="v"><span id="nv"></span> <small>עסקאות</small></div></div>
+      <div><input type="range" id="n" min="0" max="40" aria-label="עסקאות בחודש"><div class="ticks" id="ticks"></div></div>
+    </div>
+    <div class="faint" id="rev" style="margin-top:8px"></div>
+  </div></div>
+
+  <div class="next" id="next"></div>
+
+  <div class="card">
+    <div class="ch"><h2>המשכורת לפי כמות עסקאות</h2><span class="faint">לחיצה על עמודה בוחרת אותה</span></div>
+    <div class="cb"><div class="bars" id="bars"></div><div class="ticks" id="bticks" style="margin-top:4px"></div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><h2>המדרגות</h2></div>
+      <table><thead><tr><th>עסקה מספר</th><th>₪ לעסקה</th></tr></thead><tbody id="tTiers"></tbody></table>
+    </div>
+    <div class="card">
+      <div class="ch"><h2>דוגמאות</h2></div>
+      <table><thead><tr><th>עסקאות בחודש</th><th>עמלות</th><th>משכורת</th></tr></thead><tbody id="tEx"></tbody></table>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>איך זה עובד</b>
+    <ul>
+      <li>כל עסקה מקבלת את הסכום של המדרגה שלה לפי המספר שלה בתקופה, מה-10 בחודש עד ה-9 בחודש הבא. לדוגמה, העסקה ה-12 מקבלת את סכום המדרגה של עסקה 12, והעסקאות הקודמות נשארות בסכום שלהן. ב-10 בכל חודש הספירה מתחילה מחדש.</li>
+      <li>עמלה משולמת רק על עסקה <b>שנסלקה בפועל</b>: הלקוח חתם והתשלום הראשון שלו עבר בהצלחה.</li>
+      <li>עסקה שבוצע בה <b>החזר כספי ללקוח</b> לא מזכה בעמלה. אם ההחזר היה אחרי שהעמלה שולמה, היא מקוזזת מהחודש הבא.</li>
+      <li>העמלות משולמות <b>פעם בחודש, על העסקאות שנסלקו בתקופה</b>, יחד עם המשכורת של החודש שבו היא הסתיימה, ובתלוש.</li>
+      <li>עמלה משולמת פעם אחת לכל לקוח, על התשלום הראשון שלו.</li>
+      <li>המחשבון להמחשה. התנאים המחייבים הם אלה שבהסכם העבודה.</li>
+    </ul>
+  </div>
+</main>
+<p id="msg" style="text-align:center;color:#888;padding:80px 16px;font:16px Rubik,system-ui,sans-serif">טוען…</p>
+
+<script>
+{
+// crm.tripleboost.net/sales-mix/#<key>: one salesperson's own terms, live from the anon RPC sales_mix_view(key)
+// (table sales_mix stays admin-only). The key sits in the hash, so it never reaches a server log.
+const URL_='https://bbupowzicprgtfltyepd.supabase.co/rest/v1/rpc/sales_mix_view';
+const APIKEY='sb_publishable_no7KUvhAdID-VYLP8jSzlg_C3CDEiG7';
+let M=null,MAX=40,n=10;
+const f=v=>'₪'+Math.round(v).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+const tierIdx=i=>{for(let k=0;k<M.sales.length;k++){const[a,b]=M.sales[k];if(i>=a&&i<=b)return k}return i<M.sales[0][0]?-1:M.sales.length-1};
+const rate=i=>{const k=tierIdx(i);return k<0?0:M.sales[k][2]};
+const comm=c=>{let s=0;for(let i=1;i<=c;i++)s+=rate(i);return s};
+const pay=c=>M.base+comm(c);
+
+function calc(){
+  $('n').value=n;$('nv').textContent=n;
+  const c=comm(n);
+  $('total').textContent=f(M.base+c);$('sBase').textContent=f(M.base);$('sComm').textContent=f(c);
+  const k=n>0?tierIdx(n):-1;
+  $('sTier').textContent=k<0?'—':`${f(M.sales[k][2])}`;
+  $('sTierL').textContent=k<0?'המדרגה שלך':`מדרגה ${k+1} · לעסקה`;
+  $('rev').textContent=M.avg>0&&n>0?`הכנסת לחברה בערך ${f(n*M.avg)} (לפי עסקה ממוצעת של ${f(M.avg)}). הסכום לא משנה את העמלה: היא לפי מספר העסקאות.`:'';
+  // next tier
+  const nx=M.sales.find(t=>t[0]>n&&t[2]>rate(n));
+  if(n>0&&nx){
+    const need=nx[0]-n,gain=pay(nx[0])-pay(n);
+    $('next').innerHTML=`<div class="ic">↑</div><div>עוד <b class="n">${need}</b> ${need===1?'עסקה':'עסקאות'} ואתה במדרגה הבאה: <b>${f(nx[2])} לכל עסקה</b> מעסקה ${nx[0]}.<br><span class="faint">ב-${nx[0]} עסקאות המשכורת שלך תהיה ${f(pay(nx[0]))}, כלומר ${f(gain)} יותר מעכשיו.</span></div>`;
+  }else if(n===0){
+    $('next').innerHTML=`<div class="ic">↑</div><div>העסקה הראשונה כבר שווה <b>${f(rate(1))}</b>. הזיזו את הסליידר כדי לראות כמה תרוויחו.</div>`;
+  }else{
+    $('next').innerHTML=`<div class="ic">★</div><div><b>אתה במדרגה הגבוהה ביותר.</b> כל עסקה נוספת שווה ${f(rate(n))}.</div>`;
+  }
+  document.querySelectorAll('#tTiers tr').forEach((tr,i)=>tr.classList.toggle('on',i===k));
+  document.querySelectorAll('#bars i').forEach((b,i)=>b.classList.toggle('on',i+1===n));
+}
+
+async function boot(){
+  const msg=$('msg'),key=decodeURIComponent(location.hash.slice(1));
+  if(!key){msg.textContent='הקישור לא מלא. פותחים את הקישור המלא שקיבלת.';return}
+  try{
+    const r=await fetch(URL_,{method:'POST',headers:{apikey:APIKEY,'Content-Type':'application/json'},body:JSON.stringify({p_key:key}),cache:'no-store'});
+    M=r.ok?await r.json():null;
+  }catch{M=null}
+  if(!M||!Array.isArray(M.sales)||!M.sales.length){msg.textContent='אין גישה. פותחים את הקישור המלא שקיבלת.';return}
+  M.sales=M.sales.map(t=>t.map(Number)).filter(t=>t[1]>=t[0]).sort((x,y)=>x[0]-y[0]);
+  M.base=Number(M.base)||0;M.avg=Number(M.avg)||0;
+  MAX=Math.max(40,M.sales[M.sales.length-1][0]+5);
+  n=Math.min(MAX,Math.max(10,(M.sales[2]||M.sales[M.sales.length-1])[0]));
+  if(M.name){$('title').textContent=`תמהיל העמלות של ${M.name}`;document.title=`תמהיל העמלות של ${M.name} | TripleBoost`}
+  $('n').max=MAX;
+  $('ticks').innerHTML=[0,Math.round(MAX/4),Math.round(MAX/2),Math.round(MAX*3/4),MAX].map(v=>`<span>${v}</span>`).join('');
+  $('tTiers').innerHTML=M.sales.map(([a,b,r],i)=>`<tr><td><span class="n">${a}</span>–${i===M.sales.length-1?'ומעלה':`<span class="n">${b}</span>`}</td><td class="n">${f(r)}${i&&r>M.sales[i-1][2]?`<span class="pill">+${r-M.sales[i-1][2]}</span>`:''}</td></tr>`).join('');
+  const ex=[...new Set([5,10,15,20,25,30].concat(M.sales.map(t=>t[0])))].filter(v=>v>0&&v<=MAX).sort((a,b)=>a-b);
+  $('tEx').innerHTML=ex.map(v=>`<tr data-n="${v}" style="cursor:pointer"><td class="n">${v}</td><td class="n">${f(comm(v))}</td><td class="n"><b style="font-weight:500">${f(pay(v))}</b></td></tr>`).join('');
+  $('tEx').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr){n=+tr.dataset.n;calc()}});
+  const top=pay(MAX);
+  $('bars').innerHTML=Array.from({length:MAX},(_,i)=>`<i style="height:${Math.max(2,pay(i+1)/top*100)}%" title="${i+1} עסקאות: ${f(pay(i+1))}"></i>`).join('');
+  $('bticks').innerHTML=[1,Math.round(MAX/4),Math.round(MAX/2),Math.round(MAX*3/4),MAX].map(v=>`<span>${v}</span>`).join('');
+  $('bars').addEventListener('click',e=>{const i=[...$('bars').children].indexOf(e.target);if(i>=0){n=i+1;calc()}});
+  $('n').addEventListener('input',e=>{n=+e.target.value;calc()});
+  msg.remove();$('app').hidden=false;calc();
+}
+boot();
+addEventListener("hashchange",()=>location.reload());
+}
+</script>
+</body>
+</html>
