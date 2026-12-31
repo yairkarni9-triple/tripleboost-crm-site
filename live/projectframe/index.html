@@ -150,6 +150,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
 </style>
 <style>
 /* ProjectFrame extras on top of the shared live style */
+section[hidden], .card[hidden] { display: none; }
 :root { --accent: #136086; --accent-2: #68CAFA; --accent-soft: #e6f6fe; }
 .view { display: flex; gap: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 4px; width: fit-content; }
 .view button { font: inherit; font-family: var(--f-display); font-size: 16px; font-weight: 600; cursor: pointer; padding: 9px 22px; border-radius: 10px; border: 0; background: transparent; color: var(--muted); }
@@ -232,9 +233,28 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
       <div class="chart" id="aChart"></div>
     </section>
     <section>
+      <div class="ads-head"><h2>כמה משתמשים באפליקציה</h2><span class="note">Google Analytics, בטווח שנבחר, כולל מי שהגיעו רק לדף הכניסה</span></div>
+      <div class="kpis small" id="aUse"></div>
+      <div class="chart" id="aUseChart"></div>
+    </section>
+    <section>
+      <div class="split">
+        <div class="card"><h3>באילו מסכים משתמשים</h3><div id="aScreens"></div></div>
+        <div class="card"><h3>מאיזה מכשיר נכנסים</h3><div id="aDevices"></div></div>
+      </div>
+    </section>
+    <section id="aFeatWrap" hidden>
+      <div class="ads-head"><h2>מה עושים במערכת</h2><span class="note">חשבונות שהוסיפו לפחות רשומה אחת</span></div>
+      <div class="tbl"><table id="aFeatures"></table></div>
+    </section>
+    <section id="aStepsWrap" hidden>
+      <div class="ads-head"><h2>עד איפה בעלי החשבונות מגיעים</h2><span class="note">מי שנרשמו ב-30 הימים האחרונים</span></div>
+      <div class="funnel" id="aSteps"></div>
+    </section>
+    <section>
       <div class="split">
         <div class="card"><h3>מנויים לפי סטטוס</h3><div id="aSubs"></div></div>
-        <div class="card"><h3>שימוש באפליקציה (Google Analytics)</h3><div id="aGa"></div></div>
+        <div class="card" id="aLevelsWrap" hidden><h3>כמה ימים עבדו במערכת ב-30 יום</h3><div id="aLevels"></div></div>
       </div>
     </section>
     <section>
@@ -324,7 +344,39 @@ function renderLanding(d) {
   $("lPages").innerHTML = pg.map((r, i) => bar(`<bdi class="num">${esc(r.pagePath)}</bdi>`, r.screenPageViews, pgMax, "צפיות", i === 0)).join("") || `<p class="empty">אין עדיין נתונים</p>`;
 }
 
-const SUB = { active: "פעיל", trial: "תקופת ניסיון", trialing: "תקופת ניסיון", expired: "פג תוקף", cancelled: "בוטל", canceled: "בוטל", past_due: "באיחור תשלום" };
+const SUB = { active: "פעיל", trial: "תקופת ניסיון", trialing: "תקופת ניסיון", expired: "פג תוקף", paused: "מושהה", pending_payment: "ממתין לתשלום", cancelled: "בוטל", canceled: "בוטל", past_due: "באיחור תשלום" };
+const SCREEN = { "/": "כניסה / בית", projects: "פרויקטים", dashboard: "לוח בקרה", projectview: "כרטיס פרויקט", settings: "הגדרות", tasks: "משימות", payments: "תשלומים", clients: "לקוחות", reports: "דוחות", attendance: "נוכחות", contractors: "קבלנים", businessinsights: "תובנות עסקיות", contracts: "חוזים", gantt: "גאנט", materials: "חומרים", support: "תמיכה", updates: "עדכונים", login: "התחברות", register: "הרשמה", forgotpassword: "שכחתי סיסמה", resetpassword: "איפוס סיסמה", questionnairepublic: "שאלון ללקוח", contractpublic: "חוזה ללקוח", acceptinvitation: "קבלת הזמנה", employeejoin: "הצטרפות עובד" };
+const FEAT = { Project: "פרויקטים", Client: "לקוחות", Task: "משימות", Payment: "תשלומים", Expense: "הוצאות", Contractor: "קבלנים", DailyLog: "יומני עבודה", AttendanceRecord: "נוכחות עובדים", TimeEntry: "דיווחי שעות", MaterialOrder: "הזמנות חומרים", ContractSend: "חוזים שנשלחו", QuestionnaireSend: "שאלונים שנשלחו", GeneratedReport: "דוחות", QuickReminder: "תזכורות" };
+function renderUsage(d, u) {
+  const ga = d.ga || {}, g = ga.total || {};
+  $("aUse").innerHTML =
+    kpi("משתמשים", N(g.users)) +
+    kpi("כניסות", N(g.sessions)) +
+    kpi("כניסות למשתמש", `<span class="num">${g.users ? nf1.format(g.sessions / g.users) : "—"}</span>`) +
+    kpi("מסכים בכניסה", `<span class="num">${g.sessions ? nf1.format(g.page_views / g.sessions) : "—"}</span>`) +
+    kpi("זמן בכניסה", DUR(g.avg_engagement_sec)) +
+    kpi("כניסות פעילות", P1(g.engagement_rate));
+  renderBars($("aUseChart"), ga.daily || [], "users", "page_views", "משתמשים", "צפיות במסכים", (x) => `${nf0.format(x.users)} משתמשים · ${nf0.format(x.sessions)} כניסות · ${nf0.format(x.page_views)} צפיות`);
+  // /Projects and /projects/ are the same screen
+  const by = new Map();
+  for (const r of ga.pages || []) { const k = r.pagePath.replace(/^\/|\/$/g, "").toLowerCase() || "/"; by.set(k, (by.get(k) || 0) + r.screenPageViews); }
+  const sc = [...by].sort((x, y) => y[1] - x[1]).slice(0, 14);
+  $("aScreens").innerHTML = sc.map(([k, v], i) => bar(SCREEN[k] || `<bdi class="num">/${esc(k)}</bdi>`, v, sc[0][1], PCT(v, g.page_views), i === 0)).join("") || `<p class="empty">אין עדיין נתונים</p>`;
+  const dv = ga.devices || [], dvT = dv.reduce((q, r) => q + r.sessions, 0);
+  $("aDevices").innerHTML = dv.map((r, i) => bar(DEV[r.deviceCategory] || esc(r.deviceCategory), r.sessions, dvT, PCT(r.sessions, dvT), i === 0)).join("") || `<p class="empty">אין עדיין נתונים</p>`;
+  // From the ProjectFrame system itself; hidden until its stats function sends them
+  const f = ((u || {}).features || []).filter((x) => x.created).sort((x, y) => y.accounts_30d - x.accounts_30d || y.accounts - x.accounts);
+  $("aFeatWrap").hidden = !f.length;
+  if (f.length) $("aFeatures").innerHTML = `<thead><tr><th>פעולה</th><th class="n">חשבונות, 7 ימים</th><th class="n">חשבונות, 30 יום</th><th class="n">חשבונות, סה״כ</th><th class="n">מכלל החשבונות</th><th class="n">נוספו ב-30 יום</th></tr></thead><tbody>` +
+    f.map((x) => `<tr><td>${FEAT[x.key] || esc(x.key)}</td><td class="n">${N(x.accounts_7d)}</td><td class="n">${N(x.accounts_30d)}</td><td class="n">${N(x.accounts)}</td><td class="n">${PCT(x.accounts, u.accounts)}</td><td class="n">${N(x.created_30d)}</td></tr>`).join("") + "</tbody>";
+  const q = (u || {}).funnel_30d;
+  $("aStepsWrap").hidden = !q;
+  if (q) $("aSteps").innerHTML = [["נרשמו", q.registered], ["סיימו הרשמה", q.onboarded], ["פתחו פרויקט", q.project], ["עבדו ביומיים שונים", q.returned], ["עבדו ב-5 ימים ומעלה", q.regular]]
+    .map(([l, v], i) => `<div class="fstep"><span>${l}</span><div class="track"><div class="fill" style="width:${Math.max(1, ((v || 0) / Math.max(1, q.registered)) * 100)}%"></div></div><span class="val">${N(v)}${i && v != null ? `<small>${PCT(v, q.registered)}</small>` : ""}</span></div>`).join("");
+  const l = (u || {}).levels_30d;
+  $("aLevelsWrap").hidden = !l;
+  if (l) $("aLevels").innerHTML = [["לא הוסיפו כלום", l.none], ["יום אחד", l.one], ["2 עד 4 ימים", l.some], ["5 ימים ומעלה", l.regular]].map(([n, v]) => bar(n, v, u.accounts, PCT(v, u.accounts), false)).join("");
+}
 function renderApp(d) {
   const a = d.app, g = (d.ga || {}).total || {};
   if (!a) { $("aKpis").innerHTML = `<p class="empty">נתוני האפליקציה עוד לא נמשכו</p>`; return; }
@@ -345,9 +397,9 @@ function renderApp(d) {
     kpi("מנויים משלמים", N(s.paying), "", `MRR ${ILS(s.mrr)}`);
   renderBars($("aChart"), a.daily || [], "new_users", "new_projects", "משתמשים חדשים", "פרויקטים חדשים", (x) => `${nf0.format(x.new_users)} משתמשים · ${nf0.format(x.new_projects)} פרויקטים · ${nf0.format(x.new_tasks)} משימות`);
   const st = Object.entries(bs).sort((x, y) => y[1] - x[1]), stT = st.reduce((q, [, v]) => q + v, 0);
-  $("aSubs").innerHTML = st.map(([k, v], i) => bar(SUB[k] || esc(k), v, stT, PCT(v, stT), i === 0)).join("") || `<p class="empty">אין מנויים</p>`;
-  $("aGa").innerHTML = [["משתמשים", g.users], ["כניסות", g.sessions], ["צפיות במסכים", g.page_views]].map(([l, v], i) => bar(l, v || 0, Math.max(1, g.page_views || 0), "", i === 0)).join("") +
-    `<p class="note">זמן ממוצע לכניסה: ${DUR(g.avg_engagement_sec)} · הרשמות שנמדדו: ${N(g.sign_ups)}</p>`;
+  // null = the source could not compute it, which is not the same as "no subscriptions"
+  $("aSubs").innerHTML = st.map(([k, v], i) => bar(SUB[k] || esc(k), v, stT, PCT(v, stT), i === 0)).join("") || `<p class="empty">${s.by_status ? "אין מנויים" : "הנתון לא זמין כרגע"}</p>`;
+  renderUsage(d, a.usage);
   $("aTotals").innerHTML = [["פרויקטים", t.projects], ["משימות", t.tasks], ["לקוחות", t.clients], ["קבלנים", t.contractors], ["הוצאות", t.expenses], ["יומני עבודה", t.daily_logs]].map(([l, v]) => kpi(l, N(v))).join("");
 }
 
