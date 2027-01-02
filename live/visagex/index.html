@@ -259,6 +259,11 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
         <h2>קמפיינים</h2>
         <div class="tbl"><table id="c-lcampaigns"></table></div>
       </section>
+
+      <h2 class="part">טאבולה · Taboola</h2>
+      <section>
+        <div class="kpis small" id="c-tkpis"></div>
+      </section>
     </main>
   </div>
 
@@ -389,14 +394,15 @@ function renderCamp(d, $) {
 
   const g = d.google;            // null until Google Ads has data
   const li = d.linkedin;         // null until LinkedIn has data
+  const tb = d.taboola;          // cost only, from receipts (no impressions / clicks / leads)
   const z = { cost: 0, impressions: 0, clicks: 0, conversions: 0 };
-  const gt = g ? g.total : z, lt = li ? li.total : z;
+  const gt = g ? g.total : z, lt = li ? li.total : z, tbCost = tb ? tb.total.cost : 0;
   const div = (a, b) => (b > 0 ? a / b : null);
   const all = {
-    spend: t.spend + gt.cost + lt.cost, impressions: t.impressions + gt.impressions + lt.impressions,
+    spend: t.spend + gt.cost + lt.cost + tbCost, impressions: t.impressions + gt.impressions + lt.impressions,
     clicks: t.link_clicks + gt.clicks + lt.clicks, leads: t.leads + gt.conversions + lt.conversions,
   };
-  all.cpl = div(all.spend, all.leads); all.cpc = div(all.spend, all.clicks); all.ctr = div(all.clicks * 100, all.impressions);
+  all.cpl = div(all.spend, all.leads); all.ctr = div(all.clicks * 100, all.impressions);
 
   $("kpis").innerHTML =
     ckpi("לידים", F1g(all.leads), "hero") +
@@ -410,7 +416,9 @@ function renderCamp(d, $) {
     prow("מטא", t.spend, t.impressions, t.link_clicks, t.leads) +
     prow("גוגל", gt.cost, gt.impressions, gt.clicks, gt.conversions) +
     prow("לינקדאין", lt.cost, lt.impressions, lt.clicks, lt.conversions) +
-    prow("סה״כ", all.spend, all.impressions, all.clicks, all.leads, "total") + "</tbody>";
+    (tb ? `<tr><td class="name">טאבולה</td><td class="n">${ILS(tbCost)}</td>${`<td class="n">—</td>`.repeat(6)}</tr>` : "") +
+    // Taboola has no click data, so the total cost per click is over the other platforms only.
+    `<tr class="total"><td class="name">סה״כ</td><td class="n">${ILS(all.spend)}</td><td class="n">${N(all.impressions)}</td><td class="n">${N(all.clicks)}</td><td class="n">${PCT(all.ctr)}</td><td class="n">${ILS(div(all.spend - tbCost, all.clicks), 2)}</td><td class="n">${F1g(all.leads)}</td><td class="n">${ILS(all.cpl)}</td></tr></tbody>`;
 
   $("kpis2").innerHTML =
     ckpi("הוצאה", ILS(t.spend)) +
@@ -439,22 +447,24 @@ function renderCamp(d, $) {
       <span class="val">${N(v)}${prev != null && i > 1 ? `<small>${PCT(prev)}</small>` : ""}</span></div>`;
   }).join("");
 
-  // Combined day-by-day: Meta + Google + LinkedIn per date.
+  // Combined day-by-day: Meta + Google + LinkedIn + Taboola per date.
   const byDay = new Map();
-  for (const r of d.daily || []) byDay.set(r.date, { date: r.date, spend: r.spend, leads: r.leads, link_clicks: r.link_clicks, ms: r.spend, gs: 0, ls: 0 });
+  for (const r of d.daily || []) byDay.set(r.date, { date: r.date, spend: r.spend, leads: r.leads, link_clicks: r.link_clicks, ms: r.spend, gs: 0, ls: 0, ts: 0 });
   const addDays = (list, k) => {
     for (const r of list || []) {
-      const x = byDay.get(r.date) || { date: r.date, spend: 0, leads: 0, link_clicks: 0, ms: 0, gs: 0, ls: 0 };
+      const x = byDay.get(r.date) || { date: r.date, spend: 0, leads: 0, link_clicks: 0, ms: 0, gs: 0, ls: 0, ts: 0 };
       x.spend += r.cost; x.leads += r.conversions; x.link_clicks += r.clicks; x[k] = r.cost;
       byDay.set(r.date, x);
     }
   };
   addDays(g && g.daily, "gs");
   addDays(li && li.daily, "ls");
+  addDays(tb && tb.daily, "ts");
   campChart($("chart"), [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date)));
 
   renderGoogleSection(g, $);
   renderLinkedInSection(li, $);
+  $("tkpis").innerHTML = ckpi("הוצאה", ILS(tbCost));
 
   const head = `<thead><tr><th>שם</th><th class="n">הוצאה</th><th class="n">חשיפות</th><th class="n">קליקים</th><th class="n">CTR</th><th class="n">עלות לקליק</th><th class="n">לידים</th><th class="n">עלות לליד</th></tr></thead>`;
   const rows = (list) => {
@@ -499,7 +509,7 @@ function campChart(el, days) {
   days.forEach((d, i) => {
     const cx = x(i), top = y(d.spend, maxS);
     const date = d.date.slice(8, 10) + "." + d.date.slice(5, 7);
-    svg += `<g><title>${date}: הוצאה ₪${nf0.format(d.spend)} (מטא ₪${nf0.format(d.ms || 0)} · גוגל ₪${nf0.format(d.gs || 0)} · לינקדאין ₪${nf0.format(d.ls || 0)}) · ${nf1t.format(d.leads)} לידים · ${nf0.format(d.link_clicks)} קליקים</title>`;
+    svg += `<g><title>${date}: הוצאה ₪${nf0.format(d.spend)} (מטא ₪${nf0.format(d.ms || 0)} · גוגל ₪${nf0.format(d.gs || 0)} · לינקדאין ₪${nf0.format(d.ls || 0)}${d.ts ? ` · טאבולה ₪${nf0.format(d.ts)}` : ""}) · ${nf1t.format(d.leads)} לידים · ${nf0.format(d.link_clicks)} קליקים</title>`;
     svg += `<rect x="${cx - bw / 2}" y="${top}" width="${bw}" height="${Math.max(0, H - pb - top)}" rx="4" fill="var(--bar)"/></g>`;
     if (i % every === 0) svg += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--muted)">${date}</text>`;
   });
